@@ -1,0 +1,102 @@
+Problem Description:
+Maximum Subarray Sum bookmark_borderGiven an array of integers, find the maximum subarray sum.
+
+Input Format
+The first line of input contains T - number of test cases. It is followed by 2T lines. First line of each test case contains N - size of the array and the second line contains N integers - elements of the array.
+
+Output Format
+For each test case, print the maximum subarray sum, followed by the start and end indices of the subarray, separated by new line. If multiple subarrays give the same sum, consider the lexicographically smaller one for the answer.
+
+Constraints
+20 points
+1 <= T <= 100
+1 <= N <= 102
+
+30 points
+1 <= T <= 100
+1 <= N <= 103
+
+50 points
+1 <= T <= 100
+1 <= N <= 104
+
+General Constraints
+-103 <= A[i] <= 103
+
+Example
+Input
+3
+9
+-24 0 28 28 55 -31 -27 -45 -24
+10
+40 5 39 45 31 -44 73 -16 -31 27
+7
+57 18 -14 17 31 16 -16
+
+Output
+111 1 4
+189 0 6
+125 0 5
+solutions:
+1.Brute Force: 
+start from an index(i1) and move from that index to next indices
+till (i2) end one by one and find the sum from i1 to i2 do this 
+for all the indexes starting form i1 to n-1 and repeat the same
+for all the starting indices from i1=0 to i1=n-1
+
+time complexity=o(n^3)
+code:
+int maxi=INT_MIN
+for(int i=0;i<n;i++){
+    for(int j=i;j<n;j++){
+        int sum=0;
+        for(int k=i;k<=j;j++){
+            sum=sum+arr[k];
+        }
+        maxi=max(maxi,sum);
+    }
+}
+
+2. solution-2(still brute force)
+
+now every time no need to calculate the subarray sum from i1 to i2
+fixing i1. That is no need to iterate from i1 to i2 again and 
+again fixing i1 for every single forward step. we can calcualte
+the sum form the previous value that is if subarray form i1 to i3
+is 'x' the sub array from i1 to i4 where i4=i3+1 is x+arr[i4]
+
+time complexity=o(n^2)
+code:
+int maxi=INT_MAX
+for(int i=0;i<n;i++){
+    int sum=0;
+    for(int j=i;j<n;j++){
+        sum=sum+arr[j];
+        maxi=max(maxi,sum);
+    }
+}
+
+3. optimised solution (kadanes algorithm)
+now in this we keep calculating the sum till we reaches a point 
+where sum becomes negative not where arary value is negative.
+That is if sum becomes negative and it is added with the other 
+subarray then the overall value will be decreased so it is better
+to not add that sum further that is the idea.If the value is negative 
+also we still can bring the sub array value as positive and maximum
+that is right is +ve and value is -ve and left is +ve  then overall 
+can give +ve.
+
+main idea is to stop where sum is -ve and start fresh
+complexity=o(n)
+int maxi=INT_MIN
+int sum=0;
+for(int i=0;i<n;i++){
+    if(sum+arr[i]<0){
+        maxi=max(arr[i],maxi);
+        sum=0;
+    }
+    else{
+        sum=sum+arr[i];
+        maxi=max(maxi,sum);
+    }
+}
