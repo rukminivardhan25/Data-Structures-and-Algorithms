@@ -1,0 +1,116 @@
+question varient -1
+
+The question is to find the length of the longest non decreasing
+subsequence from the array of elements(duplicates exists)
+
+solutions-1(backtracking)
+To generate all the subsequences and to check whether the subsequence
+is non decreasing that is nums[i-1]<=nums[i] at every i.Now so
+as to generate all the subsequences we need to use the backtracking
+. A combination from the array can be a subsequence. 
+✅ Clear Explanation of Your Idea
+
+Consider an array:
+
+a b c d e f
+
+For each element, we make a binary choice:
+
+1 → include the element
+0 → do not include the element
+
+So we assign a sequence like:
+
+1 0 1 1 0 0
+
+Now interpret it position by position:
+
+Element	Decision	Result
+a	1	take
+b	0	skip
+c	1	take
+d	1	take
+e	0	skip
+f	0	skip
+
+👉 So the subset formed is:
+
+{a, c, d}
+✅ Core Idea
+Each element has 2 choices → include or exclude
+
+So for n elements:
+
+total combinations = 2^n
+✅ How all combinations are generated
+
+Think of all possible binary sequences of length n.
+
+For 3 elements:
+
+000
+001
+010
+011
+100
+101
+110
+111
+
+Each sequence represents one unique subset.
+
+✅ Why this gives ALL subsets
+
+Because:
+
+Every element is independently decided (include/exclude)
+All possible combinations of decisions are covered
+No repetition happens because each binary pattern is unique
+
+now lets analyse the complexity
+complexity: 2^n*n
+
+int maxi=INT_MIN;
+int check(int arr[],bool arr1[],int n){
+    int r=0;
+    int prev=-1;
+    for(int i=0;i<n;i++){
+        if(arr1[i]==true){
+            if(prev==-1){
+                prev=i;
+                r++;
+            }
+            else{
+                if(arr[prev]<=arr[i]){
+                    r++;
+                    prev=i;
+                }
+                else{
+                    return -1;
+                }
+            }
+        }
+    }
+    return r;
+}
+void solve(int arr[],int n,int index,bool arr1[]){
+    if(index==n){
+        int x=check(arr,arr1,n);
+        if(x!=-1){
+            maxi=max(maxi,x);
+        }
+        return;
+    }
+    arr1[index]=true;
+    solve(arr,n,index+1,arr1);
+    arr1[index]=false;
+    solve(arr,n,index+1,arr1);
+}
+
+Even the elements are getting repeated this approach still works.That
+is even if we generate 2 subsequences with differnt indexes 
+in the original array and if both the subsequences are the same 
+we just recheck again using check function which gives the same answer
+as its duplicate so the original answer will never get effected
+so This works. 
+
