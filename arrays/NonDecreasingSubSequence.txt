@@ -114,3 +114,174 @@ we just recheck again using check function which gives the same answer
 as its duplicate so the original answer will never get effected
 so This works. 
 
+question varient-2
+Non Decreasing Subsequences bookmark_borderYou are given an array of integers of size N. Find the total number of non-decreasing subsequences present in the array.
+
+Input Format
+The first line of input contains T - the number of test cases. It is followed by 2T lines, the first line contains N - the size of the array. The second line contains the elements of the array.
+
+Output Format
+Print the total number of non-decreasing subsequences present in the array for each test case on a new line.
+Since this number can be very large, print the result % 1000000007.
+
+Constraints
+30 points
+1 <= T <= 100
+1 <= N <= 20
+-105 <= A[i] <= 105
+
+70 points
+1 <= T <= 100
+1 <= N <= 103
+-105 <= A[i] <= 105
+
+Example
+Input
+2
+4
+1 8 2 5
+10
+9 7 8 6 5 7 4 3 2 1
+
+Output
+9
+14
+
+solution-1
+ 
+To count all non-decreasing subsequences, we can use a brute-force approach by generating all possible subsequences and checking each one.
+
+Using bit masking, we can generate all subsequences efficiently:
+
+For an array of size n, the total number of subsequences is 2ⁿ.
+This is because each element has two choices:
+Include it (1)
+Exclude it (0)
+
+We can represent each subsequence using a binary number from 0 to (1 << n) - 1:
+
+Each number in this range has a unique binary representation of n bits.
+Each bit represents whether an element is included or not:
+1 → include the element
+0 → exclude the element
+
+So, by iterating from 0 to (1 << n) - 1, we generate all possible combinations of including/excluding elements, which corresponds to all possible subsequences.
+
+For each generated subsequence, we then check whether it is non-decreasing
+
+time complexity: O(2^n*n)
+
+for(int i=0;i<(1<<n);i++){
+    int prev=INT_MIN;
+    int valid=true;
+    for(int j=0;j<n;j++){
+        if((i>>j)%2==1){
+            if(prev<=arr[j]){
+                prev=arr[j];
+            }
+            else{
+                valid=false;
+                break;
+            }
+        }
+    }
+    if(valid==true){
+            count++;
+    }
+}
+
+see using this version we are generating all the possible subsequences.
+
+✅ Solution 2: Backtracking with Pruning
+🔹 Refined Explanation (Corrected)
+
+This approach is a brute-force method, but more optimized than plain bit masking.
+
+👉 Here, we use backtracking with pruning, meaning:
+
+We build subsequences step by step
+We avoid generating invalid subsequences early
+🔸 Key Idea
+
+At every index, we have two choices:
+
+Take the element
+Do not take the element
+🔸 Important Difference from Bit Masking
+Bit Masking-question varient 2 solution 1 / Normal Backtracking- question varient 1 solution 1
+→ Generate all subsequences first
+→ Then check if they are non-decreasing
+Backtracking with Pruning (this approach)
+→ While building the subsequence, we check the condition immediately
+→ If the condition fails, we stop that path early (prune it)
+🔸 Condition Used
+
+To include an element:
+
+previous ≤ current element
+
+👉 If this condition fails:
+
+We do NOT include the element
+We stop exploring that path further
+
+This approach is also a brute-force method, but it is more 
+efficient than the bit masking approach. Here, we use 
+backtracking to build subsequences step by step instead 
+of generating all of them at once. In the bit masking method,
+we generate all possible subsequences first and then check 
+whether each one is non-decreasing. However, in this approach, 
+we construct the subsequence while checking the condition at 
+every step. For each element, we have two choices: either 
+include it or exclude it. If we choose to exclude an element, 
+no condition needs to be checked. But if we want to include an 
+element, we must ensure that it maintains the non-decreasing 
+order, i.e., the previous selected element is less than or 
+equal to the current element. If this condition fails, we stop
+exploring that path further. This is called pruning, where 
+invalid subsequences are discarded early during construction
+itself. As a result, unlike the previous approach, we do not
+generate all subsequences; instead, we only generate valid 
+ones, which makes this method more efficient in practice.
+
+code:
+int solve(int n, int arr[], int index, int prev) {
+
+    // Base case:
+    // We have processed all elements.
+    // This represents one valid subsequence (including empty one).
+    if (index == n) {
+        return 1;
+    }
+
+    int c1 = 0, c2 = 0;
+
+    // Choice 1: Take the current element
+    // We can only take it if it maintains non-decreasing order
+    // i.e., previous element <= current element
+    // If valid, we extend the subsequence by including arr[index]
+    if (prev <= arr[index]) {
+        c1 = solve(n, arr, index + 1, arr[index]);
+    }
+
+    // Choice 2: Do NOT take the current element
+    // This choice is always valid because skipping does not affect order
+    c2 = solve(n, arr, index + 1, prev);
+
+    // Every step we make exactly two decisions:
+    // 1. Include the element (if valid)
+    // 2. Exclude the element
+    // This ensures all valid subsequences are explored
+
+    // Important:
+    // - We are NOT generating all subsequences blindly
+    // - We only build subsequences that satisfy the condition
+    // - Invalid subsequences are discarded early (pruning)
+
+    // Also:
+    // - Each recursive path represents a unique subsequence (based on indices)
+    // - So no duplicate generation happens in recursion
+
+    // Return total valid subsequences from both choices
+    return c1 + c2;
+}
