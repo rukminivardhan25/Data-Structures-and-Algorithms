@@ -1,0 +1,121 @@
+Subsequence
+Pick elements from array
+Order must be preserved
+Skipping allowed
+
+Example: [1,2,3]
+Valid → [1], [2], [1,3], [1,2,3]
+Invalid → [3,1] (order changed)
+
+Total count → 2ⁿ
+
+🔹 Subset
+Pick elements from set/array
+Order does NOT matter
+
+Example: {1,2,3}
+Subsets → {1,3} same as {3,1}
+
+Note:
+
+In arrays (distinct elements), subsets and subsequences may look same
+But concept difference = order
+
+Total count → 2ⁿ
+
+🔹 Combination
+Pick exactly k elements from n
+Order does NOT matter
+
+Example: [1,2,3], k=2
+Combinations → [1,2], [1,3], [2,3]
+
+Total count → nCk
+
+🔥 Key Differences
+Feature	Subsequence	Subset	Combination
+Order matters	✅ Yes	❌ No	❌ No
+Size fixed	❌ No	❌ No	✅ Yes (k)
+Count	2ⁿ	2ⁿ	nCk
+🔹 Subsequence vs Subset (with duplicates)
+
+Array:
+
+[1, 1]
+(indexed as 1₁, 1₂)
+Subsequences (by index → order matters)
+[]
+[1₁]
+[1₂]
+[1₁,1₂]
+
+👉 Notice:
+
+[1₁] and [1₂] are treated as different
+Count = 4 (2²)
+Subsets (by value → order & index ignored)
+{}
+{1}
+{1,1}
+
+👉 Notice:
+
+Only one {1} (duplicates merged conceptually)
+Count = 3
+🔥 Difference shown:
+Subsequences → index-based → duplicates counted separately
+Subsets → value-based → duplicates merged
+🔹 Subsequence vs Combination (with duplicates)
+
+Array:
+
+[1,1,2]
+Subsequences
+[]
+[1₁], [1₂]
+[2]
+[1₁,1₂], [1₁,2], [1₂,2]
+[1₁,1₂,2]
+
+👉 Count = 8 (2³)
+👉 [1₁,2] and [1₂,2] are different
+
+Combinations (k = 2, unique by value)
+[1,1]
+[1,2]
+
+👉 Notice:
+
+Only one [1,2] (no duplicate versions)
+Order ignored, duplicates handled carefully
+🔥 Difference shown:
+Subsequences → all index-based possibilities
+Combinations → unique selections, no repetition of same value-set
+🔹 Subset vs Combination (with duplicates)
+
+Array:
+
+[1,1,2]
+Subsets (all sizes)
+{}
+{1}
+{1,1}
+{2}
+{1,2}
+{1,1,2}
+Combinations (k = 2)
+[1,1]
+[1,2]
+🔥 Difference shown:
+Subset → all sizes
+Combination → only fixed size (k)
+🎯 Final Core Difference (with duplicates)
+Subsequences → based on positions → duplicates counted multiple times
+Subsets → based on values → duplicates merged
+Combinations → based on values + fixed size
+⚡ One-line clarity
+
+👉 [1₁] and [1₂]
+
+Subsequence → different
+Subset/Combination → same
