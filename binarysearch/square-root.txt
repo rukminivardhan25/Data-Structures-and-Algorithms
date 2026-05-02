@@ -1,0 +1,54 @@
+Problem: Integer Square Root
+
+You are given a non-negative integer n.
+
+Find and return the integer square root of n, i.e., the largest integer x such that:
+
+solution-1:
+for an element n maximum form [1,n] can be the root value but cannot exceed n;
+for(int i=1;i<=n;i++){
+    if(i*i==n){
+        return i;
+    }
+    else if(i*i>n){
+        break;
+    }
+}
+return -1;
+
+for(int i=1;i*i<=n;i++){
+    if(i*i==n){
+        return i;
+    }
+}
+return -1;
+here iterations gets decresed even in before solution also it seems to be o(n) but no of iterations 
+will be root of n only.
+
+solution 2:
+lets use binary search 
+min value is 1 and maximum value is number itself=> in between this range only answer will be there
+if for a middle value x if x*x>n then all the elements greater than x need to not be considered that 
+is they can be pruned
+if x*x<n then all the elements less than x need not to be considered that is they all can be pruned
+
+if x*x==n then return x 
+
+code:
+low=1
+high=n
+while(low<=high){
+    i=(low+high)/2;
+    if(i*i==n){
+        return i;
+    }
+    else if(i*i<n){
+        low=i+1;
+    }
+    else{
+        high=i-1;
+    }
+}
+return -1;
+
+time complexity o(logn)
