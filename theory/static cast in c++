@@ -1,0 +1,3 @@
+static_cast<int> is generally used for type conversion in cpp
+static_cast<int> for a character is used to for equivalent conversion of character to ascii format(integer)
+and also it is used in different ways also 

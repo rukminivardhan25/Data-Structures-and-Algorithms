@@ -162,4 +162,5 @@ XOR cannot distinguish between:
 
 🔥 Final Conclusion
 
-XOR fails because it ignores how many times each character appears and only tracks whether counts are even or odd.
+XOR fails because it ignores how many times each character appears and only tracks
+ whether counts are even or odd.

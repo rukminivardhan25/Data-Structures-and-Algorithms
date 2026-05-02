@@ -1,0 +1,132 @@
+Problem: Toggle Case of a String
+
+You are given a string S consisting of uppercase and lowercase English letters.
+
+Write a program to toggle the case of each character in the string:
+
+Convert uppercase letters to lowercase
+Convert lowercase letters to uppercase
+🔹 Constraints
+Do not use any built-in functions (like tolower(), toupper(), etc.)
+Perform the conversion using basic operations only
+You may modify the string in-place (if allowed)
+🔹 Input
+A string S of length n
+🔹 Output
+Return the modified string after toggling the case of all characters
+🔹 Example
+
+Input:
+S = "aBcD"
+
+Output:
+"AbCd"
+
+
+ascii code: a->97 A->65
+difference is 32
+
+solution -1:
+toggling using static_cast
+#include <iostream>
+using namespace std;
+int main() {
+      string s;
+    cin>>s;
+for(int i=0;i<s.size();i++){
+  
+    int x=static_cast<int> (s[i]);
+    if(x>=65 && x<=90){
+        s[i]=static_cast<char> (x+32);
+    }
+    else{
+        s[i]=static_cast<char> (x-32);
+    }
+}
+cout<<s<<endl;
+}
+🔹 Key Idea (VERY IMPORTANT)
+
+In ASCII:
+
+'A' → 65 → 01000001
+'a' → 97 → 01100001
+
+👉 Difference between uppercase and lowercase = 32 (i.e., 2⁵ bit)
+
+Only one bit (5th bit) changes.
+
+🔹 1. Using XOR (^) → Toggle Case
+Concept:
+XOR with 32 flips the 5th bit
+That automatically toggles case
+Operation:
+ch ^ 32
+Example:
+'A' = 01000001
+32  = 00100000
+----------------
+      01100001 = 'a'
+'a' = 01100001
+32  = 00100000
+----------------
+      01000001 = 'A'
+
+👉 ✔️ Works for BOTH directions → best for toggling
+
+🔹 2. Using OR (|) → Convert to Lowercase
+Concept:
+OR with 32 sets the 5th bit to 1
+That forces character to lowercase
+Operation:
+ch | 32
+Example:
+'A' = 01000001
+32  = 00100000
+----------------
+      01100001 = 'a'
+'a' = 01100001
+32  = 00100000
+----------------
+      01100001 = 'a' (no change)
+
+👉 ✔️ Always gives lowercase
+👉 ❌ Cannot toggle back to uppercase
+
+🔹 3. Using AND (&) → Convert to Uppercase
+Concept:
+AND with ~32 clears the 5th bit
+Operation:
+ch & (~32)
+Example:
+'a' = 01100001
+~32 = 11011111
+----------------
+      01000001 = 'A'
+'A' = 01000001
+~32 = 11011111
+----------------
+      01000001 = 'A' (no change)
+
+👉 ✔️ Always gives uppercase
+👉 ❌ Cannot toggle back to lowercase
+
+🔥 Final Comparison (Interview Gold)
+Operation	Result
+ch ^ 32	🔄 Toggle case
+`ch	32`
+ch & ~32	🔼 Force uppercase
+⚠️ Important Interview Note
+
+These tricks work only for alphabet characters (A–Z, a–z).
+If applied to other characters, results may be incorrect
+lets get to know why this is working 
+for A binary form is 1000001
+                     0123456
+ => to get the next 25 numbers we need to change the binary values from
+positions 2->6 we dont change value at the position 1(32) to the value 1 for the next 25 characters
+as 25<32 we will get the respective numbers by changing the values from 2->6 itself here
+same in case of the a=>1100001 here next 25 numbers we will get by just changing the value from 2->6
+. a and A are different only at the 32 that is position 1. so we just need to toggle that 1 so
+as to change from upper to lower and lower to upper so we can do xor with 32.
+
