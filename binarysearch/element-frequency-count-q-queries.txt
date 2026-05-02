@@ -1,0 +1,171 @@
+Problem: Count Frequency of Elements for Queries
+You are given an integer array arr[] of size n and q queries.
+Each query contains an integer x. For each query, you have to find and print how many times x appears in the array.
+
+🔹 Input
+
+
+An integer array arr[] of size n
+
+
+An integer q (number of queries)
+
+
+Next q lines contain an integer x
+
+
+
+🔹 Output
+For each query, output the frequency of x in the array.
+
+🔹 Constraints
+
+
+1 ≤ n, q ≤ 10⁵
+
+
+1 ≤ arr[i], x ≤ 10⁹
+
+
+
+🔹 Example
+Input:
+arr = [1, 2, 2, 3, 3, 3, 4]q = 3queries:235
+Output:
+230
+
+solution 1:
+for every query go through entire array from start to end and count and return the value 
+time complexity: O(n*q)
+space: O(1)=> no extra space is needed 
+
+solution 2:
+sort the array => we sort the arary only once (nlogn)
+for every query find the element using linear search(o(n)) or binary search(o(logn)) and then from
+that index find the left side and right side and find the count which will be the frequency of that element
+in that array
+if we use quick sort then space is o(1) merge sort uses extra space. for sorting we use the 
+methods from stl which will take no extra space
+
+time complexity 
+linear search:
+nlogn+q*n =>better to do brute force Instead
+
+binary serach
+nlogn+q*(logn+n);
+logn serach and returns the index and then from taht index we go to left and right ward to find the count 
+
+if element is found immediately return the index and if not serach in the left and search in the right 
+according to the element value and cur mid value and then if it is not found if reaches a condition where 
+low>high then return -1
+
+solution-3
+
+we can use the count array 
+that is we consider another array whose indexes represents the elements and the values represents
+their count. 
+it is best according to time but not according to space 
+if element are like 1 2 10000000 2
+we need to consider count array of size 10000000 which is waste of space 
+time complexity:O(n+q)
+n for counting the elements and q is for finding the count of teh elements
+
+solution 4
+In the array sorted one if we could able to figure out the first occurence of the element in an
+array and last occurence of the same number indexes the we can calculate how many times the number 
+appeared in the array (p2-p1+1)
+p2->last occurence index
+p1->first occurence index
+
+o(nlogn+(logn+logn)*q)=>(o(logn(q+n)))
+we use 2 binary seraches to find the first index and the last index
+if we find the element we dont stop we keep seaching for the best answer 
+
+p1 finding
+ans=-1;
+while(l<=h){
+    mid=(l+h)/2;
+    if(arr[mid]==k){
+        ans=mid;
+        h=mid-1;
+    }
+    else if(arr[mid]>k){
+        h=mid-1;
+    }
+    else{
+        l=mid+1;
+    }
+}
+
+p2 finding 
+
+while(l<=h){
+    mid=(l+h)/2;
+    if(arr[mid]==k){
+        low=mid+1;
+        p2=mid;
+    }
+    else if(arr[mid]>k){
+        high=mid-1;
+    }
+    else{
+        low=mid+1;
+    }
+}
+
+solution 5:
+we can keep 2 arrays 1. for unique elements in an array sorted in order 
+                     2. for their counts
+Approach 
+sort the array, condier array -1 and keep all the unique elements into the array and tehn count their 
+frequency while adding only and maintain arr-2 which represents the respective elements count 
+that is arr1[i] represents an element and arr[2] represents the count of arr1[i] in the amin array
+so now for every query binary serach in array -2 and find its count and return it
+time complexity: o(nlogn+n+q*logn)
+space: o(n+n+n) 2 arrays +merge sort
+
+solution 6:
+
+Sort the given array arr[].
+Copy all queries into another array q[] and sort it.
+Maintain a pointer i for the array.
+
+For each query in sorted order:
+
+If current array element is less than query, move forward in the array and keep counting occurrences.
+If array element is greater than query, the frequency is the same as the previous query (because no new elements match).
+If equal, count all occurrences and store the frequency.
+Store results in a count[] corresponding to sorted queries.
+
+Finally:
+
+Map results back to the original query order using indices.
+🔹 Time Complexity
+
+Let:
+
+n = size of array
+q = number of queries
+Step 1: Sorting
+Sort array → O(n log n)
+Sort queries → O(q log q)
+Step 2: Two pointer traversal
+Each array element is visited at most once
+Each query is processed once
+
+→ O(n + q)
+
+🔹 Total Time Complexity:
+O(n log n + q log q + n + q+qlogn) qlogn in the origin query array we traverse one by one and 
+then we serach for that in teh sorted query array and we return the count answer 
+🔹 Space Complexity
+Sorted copy of queries → O(q)
+Count/result array → O(q)
+Original array reused
+🔹 Total Space Complexity:
+O(q)
+
+solution 7
+use hashmap
+most efficinet
+o(n+q)=>time space is also not high like count array best replacement for the count array
