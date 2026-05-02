@@ -1,0 +1,31 @@
+ Problem: Triplet Sum
+You are given an integer array arr[] of size n and an integer k.
+Determine whether there exist three distinct elements in the array whose sum is equal to k.
+Return true if such a triplet exists, otherwise return false.
+
+🔹 Input
+
+
+An integer array arr[] of size n
+
+
+An integer k
+
+
+
+🔹 Output
+
+
+Return true if there exist three different indices i, j, l such that arr[i] + arr[j] + arr[l] = k, otherwise return false
+
+solution 1:
+sort the array. fix an element and next from that fixed element try to identify a pair from 
+such that whose sum is k-arr[i] using 2 pointers
+complexity :o(nlogn+n*n);
+
+solution 2:
+sort the array. now fix an element and then for every element find the additional sum required
+if cur is arr[i] then addition sum needed is k-arr[i]
+form i+1 to n-1 check for the elements whose sum is k-arr[i]. taht is fix an element and then binary serch 
+arr[j] is fixed now element to be seached is k-arr[i]-arr[j] in j+1 to n-1 
+time: o(nlogn+n*nlogn)

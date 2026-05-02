@@ -1,0 +1,21 @@
+You are given an integer array arr[] of size n and an integer k.
+
+Determine whether there exist two distinct elements in the array whose sum is equal to k.
+
+Return true if such a pair exists, otherwise return false.
+
+🔹 Input
+An integer array arr[] of size n
+An integer k
+🔹 Output
+Return true if any pair exists such that arr[i] + arr[j] = k, otherwise return false
+🔹 Constraints
+1 ≤ n ≤ 10⁵
+-10⁹ ≤ arr[i], k ≤ 10⁹
+distinct elements in the sense elements from different indexes tehy can be same also
+
+solution 1 we can sort and can use 2 pointers
+solution 2 sort and can use the binary search 
+for every element we need to serch for the element whose value is k-arr[i]
+time: o(nlogn+n*logn)
+we search from i+1 to n-1
