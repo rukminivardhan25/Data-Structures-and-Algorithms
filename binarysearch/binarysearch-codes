@@ -1,0 +1,48 @@
+binary search is a search algorithm which is used to serach for an element in a sorted array 
+In linear serach the time complexity is O(n) where as in the binary serach time complexity is O(log(n))
+linear ->sorted and unsorted where as in the binary ->only for the sorted
+
+We consider the middle element and check whether it is less than, greater than, or equal to the search element.
+
+If search_element == current mid element → element is found.
+If search_element > current mid element → the element will not be on the left side of the current mid because the array is sorted in ascending order and all elements on the left are smaller. So, we search in the right side.
+If search_element < current mid element → the element will not be on the right side of the current mid because all elements on the right are greater. So, we search in the left side.
+method -1: iteration method
+int arr[n];
+int l=0;
+int r=n-1;
+while(l<=r){
+    int mid=(l+r/2);
+    if(arr[mid]==k){
+        return true;
+    }
+    else if(arr[mid]>k){
+        r=mid-1;
+    }
+    else{
+        l=mid+1;
+    }
+}
+return false;
+
+solution -2:
+recursion-method 
+bool binary_serach(int low,int high,int mid,int arr[],int k){
+    //stopping condition
+    if(low>high){
+        return false;
+    }
+    if(arr[mid]==k){
+        return true;
+    }
+    else if(arr[mid]>k){
+        return binary_serach(low,mid-1,(low+high)/2,arr,k);
+    }
+    else{
+        return binary_serach(mid+1,high,(low+high)/2,arr,k);
+    }
+}
+
+here we are ignoring the part of the array which will not give the answer.we will come to the conclusion that It will definetly
+wont give the solution so we can prune that part of teh array 
+that is how it is working 
