@@ -1,0 +1,216 @@
+Question 1 (Variant 1: First repeat while traversing)
+🔹 Problem Statement
+
+Given a string S, find the first character that repeats while traversing from left to right.
+Return the character immediately when it is seen again.
+If no character repeats, return -1.
+
+🔹 Constraints
+1≤∣S∣≤10
+5
+String contains only lowercase English letters (a–z)
+🔹 Examples
+
+Example 1
+
+Input:  S = "abcba"
+Output: 'b'
+
+Example 2
+
+Input:  S = "abcdef"
+Output: -1
+
+Example 3
+
+Input:  S = "aabb"
+Output: 'a'
+
+solution -1:(brute force)
+time complexity o(n^2)
+space complexity o(n)
+
+a b c c b a e 
+0 1 2 3 4 5 6
+index=a => iterate found a again at the index 5 stop and for b iterate
+till 5 and if b is found before then update index last index and keep
+doing this 
+
+code:
+class Solution {
+  public:
+    string firstRepChar(string s) {
+        int ans=-1;
+        int last_index=s.size();
+        for(int i=0;i<s.size();i++){
+            for(int j=i+1;j<last_index;j++){
+                if(s[i]==s[j]){
+                    last_index=j;
+                    ans=j;
+                    break;
+                }
+            }
+        }
+        string x="";
+        if(ans!=-1){
+            x=x+s[last_index];
+            return x;
+        }
+        else{
+            return "-1";
+        }
+    }
+};
+where it works it works even if the n of characters in the String
+is 10^5 if teh characters in the string are either lower /upper/lower+upper
+because even we atke first 52 unique caharcters lower+upper then
+the next chacter will get repaed and later for the inner iteration
+the length becomes 52 shrinks. so at max the complexity here will 
+be O(52*n)~O(n)
+but if the caharcters are not retsricted to lower or upper then 
+it wont work as the all teh 10^5 unique characters may be considered
+then complexity will be O(n*n). so this is not optimal solution
+
+we can also do the brute force in other way like from the index we go from right to left
+to check whether it is existed before if yes then we get the first repeated one
+for(int i=0;i<n;i++){
+    int found=0;
+    for(int j=i-1;j>=0;j--){
+        if(arr[j]==arr[i]){
+            found=1;
+            break;
+        }
+    }
+    if(found==1){
+        return arr[i];
+    }
+}
+
+solution-2:(optimal solution)
+We can use a count array or hash map to keep track of characters that have already been seen while traversing the string.
+
+As we iterate through the string from left to right:
+
+For each character, we check whether it has been seen before.
+If it has already been seen, then this is the first repeated character, and we can immediately return it.
+Otherwise, we mark the character as seen and continue.
+
+This approach ensures that we identify the first repetition in traversal order without unnecessary comparisons.
+Key Points
+Uses extra space to store seen characters
+Avoids nested loops
+Stops early when repetition is found
+Time Complexity: O(n)
+Space Complexity: O(1) (for fixed character set like lowercase letters)
+if characters are not fixed then space will be O(n);
+code:
+unordered_map<char,int> hm or int count[s.size()]={false};
+for(int i=0;i<s.size();i++){
+    if(hm.find(s[i])==hm.end()){
+        hm[s[i]]=1;
+    }
+    else{
+        return s[i];
+    }
+}
+
+for(int i=0;i<s.size();i++){
+    if(count[s[i]-'a']==true){
+        return s[i];
+    }
+    else{
+        count[s[i]-'a']=true;
+    }
+}
+it is better to use the hash map as it is not easy to map character to
+an index everytime 
+lets use the hash map
+unordered_set<char> hs;
+for(int i=0;i<n;i++){
+    if(hs.count(s[i])){
+        return s[i];
+    }
+    else{
+        hs.insert(s[i]);
+    }
+}
+
+Question 2 (Variant 2: Smallest Index Repeating Character)
+🔹 Problem Statement
+
+Given a string S, find the character whose first occurrence has the smallest index among all repeating characters.
+
+If no character repeats, return -1.
+
+🔹 Constraints
+1≤∣S∣≤10
+5
+String contains lowercase English letters (a–z)
+🔹 Examples
+Example 1
+Input:  S = "abcba"
+Output: 'a'
+Example 2
+Input:  S = "abcbad"
+Output: 'a'
+Example 3
+Input:  S = "abcdef"
+Output: -1
+Example 4
+Input:  S = "cbacdcb"
+Output: 'c'
+
+solution 1: brute force 
+O(n^2)
+class Solution {
+  public:
+    int firstRepeated(vector<int> &arr) {
+       for(int i=0;i<arr.size();i++){
+           for(int j=i+1;j<arr.size();j++){
+               if(arr[i]==arr[j]){
+                   return i+1;
+               }
+           }
+       }
+       return -1;
+    }
+};
+optimal solution maintain a hash map
+which is used to count the elements .
+we dont stop when an element is found earlier instead we count
+how many times element appeared in the array or string 
+and again in the next iteration we consdier the first element 
+that is appeared more than once and we return that 
+for(int i=0;i<n;i++){
+    if(hm.find(s[i])==hm.end()){
+        hm[s[i]]=1;
+    }
+    else{
+        hm[s[i]]++;
+    }
+}
+for(int i=0;i<n;i++){
+    if(hm[s[i]]>1){
+        return i;
+    }
+}
+return -1
+
+Time	O(n)
+Space	O(n)
+
+solution 3=> 
+unordered_map<char,int> firstIndex;
+int minIndex = s.size();
+
+for(int i = 0; i < s.size(); i++){
+    if(firstIndex.find(s[i]) == firstIndex.end()){
+        firstIndex[s[i]] = i;   // store first occurrence
+    }
+    else{
+        minIndex = min(minIndex, firstIndex[s[i]]);
+    }
+}
+
+if(minIndex == s.size()) return -1;
+return s[minIndex];

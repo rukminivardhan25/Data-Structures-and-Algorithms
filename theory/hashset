@@ -1,0 +1,25 @@
+What is a Hash Set?
+
+A hash set is a data structure that:
+
+Stores unique elements only
+Does not allow duplicates
+Supports fast operations (O(1) average time)
+
+👉 In C++, it is implemented using:
+
+unordered_set
+Step 2: Declare
+unordered_set<char> st;
+🔹 Step 3: Operations
+✔️ Insert
+st.insert('a');
+✔️ Check if exists
+if(st.count('a')) {
+    // exists
+}
+
+👉 count() returns:
+
+1 → present
+0 → not present
