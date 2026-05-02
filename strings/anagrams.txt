@@ -1,0 +1,165 @@
+Question: Check if Two Strings are Anagrams
+🔹 Problem Statement
+
+Given two strings S1 and S2, determine whether they are anagrams of each other.
+
+Two strings are said to be anagrams if:
+
+They contain the same characters
+With the same frequency
+Order of characters does not matter
+
+Return true if they are anagrams, otherwise return false.
+
+🔹 Constraints
+1≤∣S1∣,∣S2∣≤10
+5
+Strings contain lowercase English letters (a–z)
+🔹 Examples
+Example 1
+Input:  S1 = "listen", S2 = "silent"
+Output: true
+Example 2
+Input:  S1 = "hello", S2 = "world"
+Output: false
+Example 3
+Input:  S1 = "aabbcc", S2 = "abcabc"
+Output: true
+Example 4
+Input:  S1 = "rat", S2 = "car"
+Output: false
+
+solution -1:
+sorting 2 strings or arrays
+if(s1.size() != s2.size()) return false;
+sort(s1.begin(),s1.end())
+sort(s2.begin(),s2.end())
+for(int i=0;i<s1.size();i++){
+    if(s1[i]!=s2[i]){
+        return false;
+    }
+}
+return true;
+time complexity : O(2*nlong+n)~O(nlogn);
+space : no extra space so O(1)
+due to soring the complexity space can be O(1) or O(logn) depends
+
+
+solution 2:
+optimal solution
+we can use the hash map or the count array to count number of times a
+character is repeating in an array
+if(s1.size() != s2.size()) return false;
+unordered_map<char,int> hm1;//for string 1
+unordered_map<char,int> hm2;//for string 2
+for(int i=0;i<s1.size();i++){
+    if(hm1.find(s1[i])==hm1.end()){
+        hm1[s1[i]]=1;
+    }
+    else{
+        hm1[s1[i]]++;
+    }
+    if(hm2.find(s2[i])==hm2.end()){
+        hm2[s2[i]]=1;
+    }
+    else{
+        hm2[s2[i]]++;
+    }
+}
+for(int i=0;i<n;i++){
+    if(hm1[s1[i]]!=hm2[s1[i]]){//here before that we need to check whether the hm1 s1[i] and hm2 s2[i] exists or not if exists in one and not in another then return false;
+        return false;
+    }
+}
+return true;
+
+same we can use the count array instead of hash map but there will be space wastage
+
+now instead of using 2 hash maps or 2 count array we can we one
+hash map or count array 
+for a string we increment the count and for another we decrement the
+count 
+if(s1.size() != s2.size()) return false;
+for(int i=0;i<s1.size();i++){
+    if(hm1.find(s1[i])==hm1.end()){
+        hm1[s1[i]]=1;
+    }
+    else{
+        hm1[s1[i]]++;
+    }
+    if(hm1.find(s2[i])==hm1.end()){
+        hm1[s2[i]]=-1;
+    }
+    else{
+        hm1[s2[i]]--;
+    }
+}
+for(int i=0;i<s1.size();i++){
+    if(hm1[s1[i]]!=0){
+        return false;
+    }
+}
+return true;
+
+solution -3:
+Why XOR Method Fails for Anagrams
+🔹 Idea of XOR approach
+
+Some try:
+
+XOR all characters of S1
+XOR all characters of S2
+If result = 0 → assume anagram
+🔴 Problem with XOR
+👉 XOR only tracks parity (even/odd occurrences)
+
+It does NOT track exact frequency
+
+⚡ Key Property of XOR
+a⊕a=0
+a⊕0=a
+XOR is commutative and associative
+
+👉 So:
+
+Even count → cancels out
+Odd count → remains
+❌ Failing Example 1
+S1 = "aabb"
+S2 = "aaaa"
+XOR:
+S1 → a⊕a⊕b⊕b = 0
+S2 → a⊕a⊕a⊕a = 0
+
+👉 XOR result same → 0
+
+❌ But strings are NOT anagrams
+
+❌ Failing Example 2
+S1 = "aaab"
+S2 = "abbb"
+XOR:
+S1 → a⊕a⊕a⊕b = a⊕b
+S2 → a⊕b⊕b⊕b = a⊕b
+
+👉 XOR same
+
+❌ But frequencies are different
+
+🔴 Core Issue
+
+XOR cannot distinguish between:
+
+(2 a’s, 2 b’s)
+(4 a’s, 0 b’s)
+
+👉 Because both give XOR = 0
+
+✅ What Anagram Requires
+
+✔️ Exact frequency match
+❌ XOR only checks cancellation
+
+🔥 Final Conclusion
+
+XOR fails because it ignores how many times each character appears and only tracks whether counts are even or odd.
