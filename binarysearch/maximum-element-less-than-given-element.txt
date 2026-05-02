@@ -1,0 +1,107 @@
+Problem: Maximum Element Less Than Given Value
+
+You are given an integer array arr[] and an integer x.
+
+Write a program to find the maximum element in the array that is strictly less than x.
+
+If no such element exists, return -1.
+
+🔹 Input
+An integer array arr[] of size n
+An integer x
+🔹 Output
+Return the largest element in the array that is < x
+🔹 Example
+
+Input:
+arr = [10, 5, 20, 8, 12], x = 9
+
+Output:
+8
+
+Input:
+arr = [15, 25, 30], x = 10
+
+Output:
+-1
+
+solution -1:
+int found=-1;
+int ans=INT_MIN;
+linear serach 
+for(int i=0;i<n;i++){
+    if(arr[i]<k){
+        found=1;
+        ans=max(ans,arr[i]);
+    }
+}
+int ans1=(found==-1)?-1:ans;
+return ans1;
+
+for q queries it will be q*n
+
+solution 2:
+sort the array and do binary serach. here we dont do the binary serach (original one which is 
+to search if an element exists or not in an array)
+Now for this problem we check the mid and if it is satisfying the condition where arr[mid]<arr[x]
+save that answer and we search further in the best part that is right side left side all will be lesser
+so we check in the right side for the next best answer
+
+int serach(int arr[],int low,int high,int k){
+    ans=-1;
+    sort(arr.begin(),arr.end());
+    while(low<=high){
+        int mid=(low+high)/2;
+        if(arr[mid]<k){
+            ans=arr[mid];
+            low=mid+1;
+        }
+        else{
+            high=mid-1;
+        }
+    }
+    return ans;
+}
+When you write:
+
+mid = (low + high) / 2;
+
+👉 You are correctly taking the average of low and high, which gives the middle index.
+
+⚠️ But there is one important problem
+❌ Risk: Integer Overflow
+
+If low and high are large, then:
+
+low + high
+
+can exceed the integer limit and cause overflow.
+
+Example:
+
+low = 2,000,000,000  
+high = 2,000,000,000
+
+Then:
+
+low + high = 4,000,000,000 ❌ (overflow in int)
+🔥 Best Practice (Interview Standard)
+
+Instead of:
+
+mid = (low + high) / 2;
+
+We use:
+
+mid = low + (high - low) / 2;
+🧠 Why this is better
+high - low is always safe (no overflow)
+Then we add it to low
+Same result, safer implementation
+🔹 Final Interview Answer
+
+(low + high) / 2 is correct for finding the midpoint, but it can cause integer overflow when values are large. Therefore, the safer and standard approach is low + (high - low) / 2.
+
+in this for queries we sort once => nlogn+qlog(n)
+so complexity is (n+q)*log(n)
+
