@@ -1,0 +1,114 @@
+Problem: Maximum Distance Between Events
+
+You are given an array arr[] of size n representing positions where events can be held.
+
+You need to select k events such that the minimum distance between any two selected events is maximized.
+
+👉 Return the maximum possible minimum distance.
+
+🔹 Input
+Integer array arr[] (positions)
+Integer k (number of events to select)
+🔹 Output
+Maximum possible minimum distance between any two selected events
+🔹 Example
+Input:
+arr = [1, 2, 4, 8, 9]
+k = 3
+
+Output:
+3
+
+key points we are given the points or locations where events can be conducted
+we need to sort that if not and also definitely we should be able to conduct the events at 
+first and last locations and there is no left and right locations respectively for the end points
+we can safely conduct the events there where there will be  the possibility to maximize the
+distance.
+Now the question is where should we place the remaining events (k-2) evets
+
+solution-1 : brute force consider all the k combinations of the points. 
+now we need to maximize the min distance between the events.
+
+class Solution {
+  public:
+  
+    int ans = INT_MIN;
+    
+    void func(vector<int> &arr, int n, int k, int prev, int m, int index){
+        
+        if(k == 0){
+            ans = max(ans, m);
+            return;
+        }
+        
+        for(int i = index; i <= n - k; i++){
+            
+            int newMin = min(m, arr[i] - prev);
+            
+            func(arr, n, k - 1, arr[i], newMin, i + 1);
+        }
+    }
+  
+    int aggressiveCows(vector<int> &stalls, int k) {
+        
+        sort(stalls.begin(), stalls.end());
+        
+        int n = stalls.size();
+        
+        ans = INT_MIN;
+        
+        // Fix first cow at first position (your approach)
+        func(stalls, n, k - 1, stalls[0], INT_MAX, 1);
+        
+        return ans;
+    }
+};
+
+it is actually enough to fix the first event last event will get fixed at the last position only. like it keep checking for every 
+possible positions but anyways last position one only will be the answer.
+
+solution 2:
+now lets do this problem using the binary serach 
+class Solution {
+  public:
+  
+    bool check(vector<int> &arr,int n,int dist,int k){
+    int count=1;
+    int prev=arr[0];
+    for(int i=1;i<n;i++){
+        if(arr[i]-prev>=dist){
+            count++;
+            prev=arr[i];
+        }
+    }
+    if(count>=k){
+        return true;
+    }
+    else{
+        return false;
+    }
+}
+  
+    int aggressiveCows(vector<int> &stalls, int k) {
+        int ans=INT_MIN;
+        
+        sort(stalls.begin(), stalls.end());
+        int n=stalls.size();
+       int h=stalls[n-1]-stalls[0];
+int l=1;
+while(l<=h){
+    int mid=(l+h)/2;
+    if(check(stalls,n,mid,k)){
+        ans=mid;
+        l=mid+1;
+    }
+    else{
+        h=mid-1;
+    }
+}
+return ans;
+    }
+};
+
+here we check for more distance if distance x is possible all the distances before also possible 
+and we check at the right side to increase the distance.
