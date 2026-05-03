@@ -1,0 +1,166 @@
+🔹 Problem: Minimum Time to Complete Tasks
+
+You are given an array arr[] of size n, where arr[i] represents the time required to complete the i-th task.
+
+You are also given an integer k, representing the number of workers.
+
+Each worker must be assigned continuous tasks (subarray), and each task must be assigned to exactly one worker.
+
+Your goal is to minimize the maximum time taken by any worker.
+
+Return the minimum possible time required to complete all tasks.
+
+🔹 Input
+An integer array arr[] of size n
+An integer k (number of workers)
+🔹 Output
+Return the minimum time required such that all tasks are completed and the maximum work assigned to any worker is minimized
+
+🔹 Example (Bigger Array)
+Input:
+arr = [10, 20, 30, 40, 50, 60]
+k = 3
+
+🔹 Explanation
+We need to divide the array into 3 continuous parts such that the maximum sum among them is minimized.
+
+🔸 Possible distributions:
+
+
+
+[10] | [20] | [30, 40, 50, 60]
+→ Max = 180
+
+
+
+
+[10, 20] | [30] | [40, 50, 60]
+→ Max = 150
+
+
+
+
+[10, 20, 30] | [40] | [50, 60]
+→ Max = 110
+
+
+
+
+[10, 20, 30] | [40, 50] | [60]
+→ Max = 90 ✅
+
+
+
+
+[10, 20] | [30, 40, 50] | [60]
+→ Max = 120
+
+🔹 Output:
+90
+
+solution -1:(brute+force) backtracking approach to split the array into k parts in different 
+ways
+lets consider an example to understand this one 
+ 1 2 3  4 5 6 7 8 9 10 11
+8 5 3 10 1 7 2 4 8 6  1  5
+0 1 2 3  4 5 6 7 8 9  10 11
+
+lets consider k as 8 
+In this array we can split the array into 8 parts by putting a partition at 11 different positions.
+to split an array into 8 parts we need to select any 7 positions from 11 different positions
+we are selecting that means we are considering combinations either we consdier that position or 
+we skip that position. Like this we will be selecting the partitions.
+
+code: 
+int ans=INT_MAX;
+//idx->current index m=max time till the before partition
+void solve(int arr[],int n,int k,int idx,int m){
+    if(k==1){//one more partition left
+    sum=0;
+    for(int i=idx;i<n;i++){
+        sum=sum+arr[i];
+    }
+    m=max(m,sum);
+    ans=min(m,ans);
+    return;
+    }
+    int val=0;
+    for(int i=idx;i<=n-k;i++){
+       val=val+arr[i];
+       m=max(m,val);
+       solve(arr,n,k-1,i+1,m); 
+    }
+}
+
+🔹 Your Idea (Clean + Correct Version)
+
+👉 Why do we use i <= n - k ?
+
+👉 Every time we are forming a partition, we must ensure that the array can still be divided into k total parts.
+
+👉 When we finish forming one part, we still need to form:
+
+k - 1 remaining parts
+
+👉 Now, while forming the current part, we extend it from idx to some index i.
+
+👉 But we cannot extend it too far, because:
+
+If we consume too many elements now, there will not be enough elements left to form the remaining partitions.
+
+🔸 Key Thinking (your logic, refined)
+
+👉 After forming the current part, we must still be able to form (k - 1) parts.
+
+👉 Since each part must have at least one element, we need:
+
+At least (k - 1) elements remaining
+🔸 Suppose current part ends at index i
+
+Remaining elements:
+
+n - (i + 1)
+🔸 Condition to maintain valid partitioning:
+n - (i + 1) ≥ (k - 1)
+🔸 Simplifying:
+n - i - 1 ≥ k - 1
+n - i ≥ k
+i ≤ n - k
+🔹 Final Meaning (your sentence, refined)
+
+👉 So, while forming the current part, we only allow i to go till:
+
+i ≤ n - k
+
+👉 Because:
+
+We are currently forming one part
+We still need to form (k - 1) parts
+So we must leave at least (k - 1) elements
+🔹 Your Explanation Rewritten (Same Thought, Clean)
+
+👉 Every time we are making a partition, we must ensure that the remaining array can still be divided into the remaining (k-1) parts.
+
+👉 Since each part must contain at least one element, we must leave at least (k-1) elements after the current partition.
+
+👉 If we start at index idx and end the current partition at index i, then the remaining elements are n - (i + 1).
+
+👉 So we must ensure:
+
+n - (i + 1) ≥ (k - 1)
+
+👉 Simplifying:
+
+i ≤ n - k
+
+👉 Therefore, we restrict the loop to:
+
+for(int i = idx; i <= n - k; i++)
+
+👉 This guarantees that after forming the current part, there will always be enough elements left to form the remaining partitions.
+
+🔹 One-Line Intuition (Very Important)
+
+👉 Don’t take too many elements now, otherwise future partitions won’t be possible
+
+time complexity:O(C(n-1, k-1) × n)
