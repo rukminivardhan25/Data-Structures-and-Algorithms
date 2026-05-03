@@ -164,3 +164,65 @@ for(int i = idx; i <= n - k; i++)
 👉 Don’t take too many elements now, otherwise future partitions won’t be possible
 
 time complexity:O(C(n-1, k-1) × n)
+
+solution 2:
+
+In this solution we use binary search
+we know the possible time will be in the range [sum/k,sum] sum=>sum of all time values
+time cant be less than sum/k that is we are splitting total time into k parts it cant go less than that 
+and total time can be more than total time also 
+
+so in this range we check if at one time it is possible to split the array into parts such the max 
+of all parts is less than or equal to that time if true then search in the next best region that is lesser 
+time region. If we are unable split into k or less than k parts then we search in the more time 
+region.
+
+class Solution {
+public:
+bool check(vector<int> &arr,int n,int time,int k){
+    int count=0;
+    int sum=0;
+    for(int i=0;i<n;i++){
+        if(arr[i]>time){
+            return false;
+        }
+        sum=sum+arr[i];
+        if(sum>time){
+            count=count+1;
+            sum=arr[i];
+        }
+    }
+    count++;
+    if(count<=k){
+        return true;
+    }
+    else{
+        return false;
+    }
+}
+    int splitArray(vector<int>& nums, int k) {
+        int sum=0;
+        int ans=-1;
+        int n=nums.size();
+        int m;
+        for(int i=0;i<nums.size();i++){
+            sum=sum+nums[i];
+        }
+        int l=(sum/k);
+        int h=sum;
+        while(l<=h){
+     m=(l+h)/2;
+    if(check(nums,n,m,k)){
+        ans=m;
+        h=m-1;
+
+    }
+    else{
+        l=m+1;
+    }
+}
+return ans;
+    }
+};
+
+complexity:O(n × log(sum))
