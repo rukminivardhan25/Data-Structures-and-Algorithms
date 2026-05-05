@@ -1,0 +1,172 @@
+Interleavings bookmark_borderGiven 2 strings A and B, print all the interleavings of the 2 strings. An interleaved string of given two strings preserves the order of characters in individual strings and uses all the characters of both the strings. For simplicity, you can assume that the strings have unique characters.
+
+Input Format
+The first line of input contains T - the number of test cases. It's followed by T lines, each containing 2 space-separated strings A and B.
+
+Output Format
+For each test case, print the test case number, followed by the interleavings of the 2 strings in a sorted order, separated by a new line.
+
+Constraints
+1 <= T <= 100
+'a' <= A[i], B[i] <= 'z'
+1 <= len(A), len(B) <= 10
+
+Example
+Input
+2
+nkb gl
+bn zh
+
+Output
+Case #1:
+glnkb
+gnkbl
+gnklb
+gnlkb
+ngkbl
+ngklb
+nglkb
+nkbgl
+nkgbl
+nkglb
+Case #2:
+bnzh
+bzhn
+bznh
+zbhn
+zbnh
+zhbn
+
+Explanation
+Refined Explanation (Backtracking Approach)
+
+We solve this problem using backtracking, where we build all valid interleavings step by step.
+
+🔹 Core Idea
+
+We are given two strings A and B.
+We need to generate all strings such that:
+
+The relative order of characters in A is preserved
+The relative order of characters in B is preserved
+All characters from both strings are used
+🧠 How the Approach Works
+
+We maintain:
+
+Two indices:
+i → current position in string A
+j → current position in string B
+A temporary string curr → stores the current interleaving being formed
+🔁 At Each Step (Decision Making)
+
+At any point, we have two possible choices:
+
+Pick from string A
+Only if i < A.length
+Add A[i] to curr
+Move to next index in A → i + 1
+Pick from string B
+Only if j < B.length
+Add B[j] to curr
+Move to next index in B → j + 1
+
+👉 We do not pick randomly — we always move forward in each string, ensuring order is preserved.
+
+🛑 Base Case
+
+When:
+
+i == A.length AND j == B.length
+
+This means:
+
+All characters from both strings are used
+curr is a valid interleaving
+
+👉 Store it in the result list (do not print immediately because we need sorted output)
+
+🔄 Backtracking Step
+
+After exploring a choice:
+
+Remove the last added character from curr
+This allows us to explore the next possible choice
+
+👉 This is the essence of backtracking (undo + explore)
+
+⚠️ Important Points
+We must not skip characters in any string
+We only move forward (i+1, j+1), never backward
+This automatically preserves the order of both strings
+We generate only valid interleavings, not all permutations
+🔃 Sorting
+
+After generating all interleavings:
+
+Store them in a vector
+Sort the vector
+Then print the results
+📊 Time Complexity
+
+Let:
+
+n = length of A
+m = length of B
+Total number of interleavings:
+C(n + m, n)
+Time Complexity:
+O(C(n+m, n) * (n+m))
+
+👉 Explanation:
+
+There are C(n+m, n) valid interleavings
+Each string takes O(n+m) time to build/store
+📦 Space Complexity
+O(C(n+m, n) * (n+m))
+
+👉 For storing all interleavings
+
+Additional recursion stack:
+
+O(n + m)
+
+In this question is not directly mentioned to sort but we nee dto sortas the 
+example input and output are sorted 
+code:
+#include <bits/stdc++.h>
+using namespace std;
+
+void inter(string &s1,string &s2,int i,int j,vector<string> &s,string &curr){
+    if(i==s1.size() && j==s2.size()){
+        s.push_back(curr);
+        return;
+    }
+    if(i<s1.size()){
+        curr.push_back(s1[i]);
+        inter(s1,s2,i+1,j,s,curr);
+        curr.pop_back();
+    }
+    if(j<s2.size()){
+        curr.push_back(s2[j]);
+        inter(s1,s2,i,j+1,s,curr);
+        curr.pop_back();
+    }
+}
+int main() {
+    int t;
+    cin>>t;
+    for(int i=1;i<=t;i++){
+        string s1,s2;
+        cin>>s1>>s2;
+        string curr="";
+        vector<string> s;
+        inter(s1,s2,0,0,s,curr);
+        sort(s.begin(),s.end());
+        cout<<"Case #"<<i<<":"<<endl;
+        for(int j=0;j<s.size();j++){
+            cout<<s[j]<<endl;
+        }
+    }
+    return 0;
+}
