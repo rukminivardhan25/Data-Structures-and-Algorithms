@@ -1,0 +1,90 @@
+#include <iostream>
+# include<bits/stdc++.h>
+using namespace std;
+class Node{
+    public:
+    int data;
+    Node* next;
+    public:
+    Node(){
+    }
+    Node(int data){
+        this->data=data;
+        this->next=nullptr;
+    }
+};
+class LinkedList{
+    public:
+    Node* head=nullptr;
+    Node* current=nullptr;
+    void insert(int p){
+        if(head==nullptr){
+            Node* x=new Node(p);
+            head=x;
+            current=head;
+        }
+        else{
+            Node* y=new Node(p);
+            current->next=y;
+            current=y;
+        }
+    }
+    int size(){
+       int s=0;
+       Node* curr=head;
+       while(curr!=nullptr){
+           s++;
+           curr=curr->next;
+       }
+       return s;
+    }
+    void delete1(int ele){
+        Node* k=head;
+        Node* prev=nullptr;
+        while(k!=nullptr){
+            if(k->data==ele){
+                
+                if(k==head){
+                    head=head->next;
+                }
+                else{
+                    prev->next=k->next;
+                }
+                cout<<"element found, deleted successfully"<<endl;
+                if(this->current==k){
+                    current=prev;
+                }
+                delete k;
+                return;
+            }
+            prev=k;
+            k=k->next;
+        }
+        cout<<"element not found"<<endl;
+    }
+};
+int main()
+{
+    LinkedList* l=new LinkedList();
+    l->insert(1);
+    cout<<l->size()<<endl;
+    l->insert(3);
+    cout<<l->size()<<endl;
+    l->insert(4);
+    cout<<l->size()<<endl;
+    l->insert(5);
+    cout<<l->size()<<endl;
+    l->delete1(1);
+    l->delete1(1);
+    l->delete1(3);
+    l->delete1(4);
+    l->delete1(5);
+    cout<<l->size()<<endl;
+    
+}
+
+
+=> think of linked list like head, middle part and tail. think of all 3 seperately while working
+=> delete ptr used to delete the object or node completely so that space is utilized properly
+=> Node* x=nullptr this means x points to the Node and currently it is pointing to nothing
+if we write like x->data then it thows error we need to some node pointer to that 
