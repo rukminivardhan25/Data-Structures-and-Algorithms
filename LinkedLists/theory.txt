@@ -1,0 +1,21 @@
+=>A linked list is a linear data structure used to store data elements in a sequential
+manner using nodes connected by pointers.
+=>A linked list is called linear because elements are logically arranged one after 
+another in a sequence.
+=>Even though memory locations are not contiguous, each node maintains a single 
+directional connection (next pointer), forming a chain.
+=>Starting from the head, there is only one path to traverse all elements step by step.
+=>Each node (except the last) points to exactly one next node, ensuring a sequential flow.
+=>Each node (except the first) has exactly one previous node in the chain.
+=>There is no branching; at any point, you can move in only one direction 
+(forward in singly linked list).
+=>The structure forms a single continuous line of connections, even if physically stored 
+in scattered memory.
+=>Logical structure (connection-wise) is linear, even if physical storage looks 
+zig-zag in memory.
+=>All elements can be visited in a single traversal path without multiple choices.
+=>Unlike non-linear structures, no node connects to multiple next nodes.
+=>The relationship between elements is one-to-one in sequence, not one-to-many.
+=>The order of elements is strictly maintained through links from head to tail.
+=>Hence, the data organization is linear based on connections, not on physical memory layout.
+

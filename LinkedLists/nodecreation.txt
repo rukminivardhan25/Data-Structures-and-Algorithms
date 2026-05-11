@@ -1,0 +1,23 @@
+#include <iostream>
+# include<bits/stdc++.h>
+using namespace std;
+class Node{
+    public:
+    int data;
+    Node* next;
+    public:
+    Node(int data){
+        this->data=data;
+        this->next=nullptr;
+    }
+};
+int main()
+{
+    Node* x=new Node(10);
+    cout<<x->data<<" "<<x->next<<endl;
+    //Node a=new Node(15); it is worng because new node creates a node and returns pointer 
+    Node a(15);
+    x->next=&a;
+    cout<<x->data<<" "<<x->next;
+    return 0;
+}
