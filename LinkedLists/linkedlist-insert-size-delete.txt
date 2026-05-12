@@ -39,29 +39,40 @@ class LinkedList{
        return s;
     }
     void delete1(int ele){
-        Node* k=head;
-        Node* prev=nullptr;
-        while(k!=nullptr){
-            if(k->data==ele){
-                
-                if(k==head){
-                    head=head->next;
-                }
-                else{
-                    prev->next=k->next;
-                }
-                cout<<"element found, deleted successfully"<<endl;
-                if(this->current==k){
-                    current=prev;
-                }
-                delete k;
-                return;
+    Node* k = head;
+    Node* prev = nullptr;
+
+    while(k != nullptr){
+        if(k->data == ele){
+            
+            if(k == head){
+                head = head->next;
             }
-            prev=k;
-            k=k->next;
+            else{
+                prev->next = k->next;
+            }
+
+            if(current == k){
+                current = prev;
+            }
+
+            delete k;
+
+            // ✅ Important fix
+            if(head == nullptr){
+                current = nullptr;
+            }
+
+            cout << "element found, deleted successfully" << endl;
+            return;
         }
-        cout<<"element not found"<<endl;
+
+        prev = k;
+        k = k->next;
     }
+
+    cout << "element not found" << endl;
+}
 };
 int main()
 {
@@ -84,7 +95,191 @@ int main()
 }
 
 
-=> think of linked list like head, middle part and tail. think of all 3 seperately while working
-=> delete ptr used to delete the object or node completely so that space is utilized properly
-=> Node* x=nullptr this means x points to the Node and currently it is pointing to nothing
-if we write like x->data then it thows error we need to some node pointer to that 
+
+
+1. Delete Head
+❓ Question
+
+Delete the first node of a linked list and return the new head.
+
+💻 Code
+Node* deleteHead(Node* head){
+    if(head == nullptr) return nullptr;
+
+    Node* temp = head;
+    head = head->next;
+    delete temp;
+
+    return head;
+}
+📘 2. Delete Tail
+❓ Question
+
+Delete the last node of a linked list and return the updated head.
+
+💻 Code
+Node* deleteTail(Node* head){
+    if(head == nullptr) return nullptr;
+    if(head->next == nullptr){
+        delete head;
+        return nullptr;
+    }
+
+    Node* temp = head;
+
+    while(temp->next->next != nullptr){
+        temp = temp->next;
+    }
+
+    delete temp->next;
+    temp->next = nullptr;
+
+    return head;
+}
+📘 3. Delete Kth Node
+❓ Question
+
+Delete the node at position k (0-based index) in a linked list.
+
+💻 Code
+Node* deleteK(Node* head, int k){
+    if(head == nullptr) return nullptr;
+
+    if(k == 0){
+        Node* temp = head;
+        head = head->next;
+        delete temp;
+        return head;
+    }
+
+    Node* temp = head;
+    int count = 0;
+
+    while(temp != nullptr && count < k - 1){
+        temp = temp->next;
+        count++;
+    }
+
+    if(temp == nullptr || temp->next == nullptr) return head;
+
+    Node* del = temp->next;
+    temp->next = temp->next->next;
+    delete del;
+
+    return head;
+}
+📘 4. Delete Node with Value X
+❓ Question
+
+Delete the first node having value X in a linked list.
+
+💻 Code
+Node* deleteValue(Node* head, int x){
+    if(head == nullptr) return nullptr;
+
+    if(head->data == x){
+        Node* temp = head;
+        head = head->next;
+        delete temp;
+        return head;
+    }
+
+    Node* temp = head;
+
+    while(temp->next != nullptr){
+        if(temp->next->data == x){
+            Node* del = temp->next;
+            temp->next = temp->next->next;
+            delete del;
+            return head;
+        }
+        temp = temp->next;
+    }
+
+    return head;
+}
+
+
+
+Delete Head → Time: O(1), Space: O(1)
+
+
+Delete Tail → Time: O(N), Space: O(1)
+
+
+Delete Kth Node → Time: O(N), Space: O(1)
+
+
+Delete Node with Value X → Time: O(N), Space: O(1)
+
+
+. Insert at Head
+Node* insert_at_head(Node* head, int a){
+    Node* newNode = new Node(a, head);
+    return newNode;
+}
+
+👉 Complexity: Time O(1), Space O(1)
+
+🔹 2. Insert at Tail
+Node* insert_at_tail(Node* head, int a){
+    Node* newNode = new Node(a, nullptr);
+
+    if(head == nullptr) return newNode;
+
+    Node* temp = head;
+    while(temp->next != nullptr){
+        temp = temp->next;
+    }
+
+    temp->next = newNode;
+    return head;
+}
+
+👉 Complexity: Time O(N), Space O(1)
+
+🔹 3. Insert at Kth Position
+Node* insert_kth(Node* head, int a, int k){
+    if(k == 0){
+        return new Node(a, head);
+    }
+
+    Node* temp = head;
+    int count = 0;
+
+    while(temp != nullptr && count < k-1){
+        temp = temp->next;
+        count++;
+    }
+
+    if(temp == nullptr) return head;
+
+    Node* newNode = new Node(a, temp->next);
+    temp->next = newNode;
+
+    return head;
+}
+
+👉 Complexity: Time O(N), Space O(1)
+
+🔹 4. Insert before Node with value X
+Node* insert_x(Node* head, int a, int x){
+    if(head == nullptr) return head;
+
+    if(head->data == x){
+        return new Node(a, head);
+    }
+
+    Node* temp = head;
+
+    while(temp->next != nullptr){
+        if(temp->next->data == x){
+            Node* newNode = new Node(a, temp->next);
+            temp->next = newNode;
+            return head;
+        }
+        temp = temp->next;
+    }
+
+    return head;
+}

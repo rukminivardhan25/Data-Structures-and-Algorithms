@@ -1,0 +1,182 @@
+#include <iostream>
+# include<bits/stdc++.h>
+using namespace std;
+class Node{
+    public:
+    int data;
+    Node* next;
+    Node* prev;
+    public:
+    Node(){
+    }
+    Node(int data){
+        this->data=data;
+        this->next=nullptr;
+        this->prev=nullptr;
+    }
+};
+class LinkedList{
+    public:
+    Node* head=nullptr;
+    Node* current=nullptr;
+    void insert(int p){
+        if(head==nullptr){
+            Node* x=new Node(p);
+            head=x;
+            current=head;
+        }
+        else{
+            Node* y=new Node(p);
+            y->prev=current;
+            current->next=y;
+            current=y;
+        }
+    }
+    int size(){
+       int s=0;
+       Node* curr=head;
+       while(curr!=nullptr){
+           s++;
+           curr=curr->next;
+       }
+       return s;
+    }
+    void delete1(int ele){
+        Node* k=head;
+        Node* prev=nullptr;
+        if(head==nullptr){
+            return;
+        }
+        if( head->data==ele && head->next==nullptr){
+            head=nullptr;
+            current=nullptr;
+            delete k;
+            return;
+        }
+        if(head->data==ele){
+            head=head->next;
+            head->prev=nullptr;
+            delete k;
+            return;
+        }
+        while(k!=nullptr){
+           if(k->data==ele && k->next!=nullptr){
+               Node* x=k->next;
+               k->prev->next=x;
+               x->prev=k->prev;
+               delete k;
+               cout<<"element found in between and deleted"<<endl;
+               return ;
+           }
+           if(k->data==ele){
+               k->prev->next=nullptr;
+               current=k->prev;
+               delete k;
+               cout<<"element found and deleted from the end"<<endl;
+               return;
+           }
+           k=k->next;
+        }
+        cout<<"element not found"<<endl;
+    }
+    void delete2(){//delete head
+        if(head==nullptr){
+            cout<<"no elements"<<endl;
+            return;
+        }
+        if(head->next==nullptr){
+            Node* x=head;
+            head=nullptr;
+            current=nullptr;
+            delete x;
+            return;
+        }
+        
+        Node* y=head;
+        head=head->next;
+        head->prev=nullptr;
+        delete y;
+    }
+    void delete3(){//delete tail
+     if(head==nullptr){
+            cout<<"no elements"<<endl;
+            return;
+        }
+        if(head->next==nullptr){
+            Node* x=head;
+            head=nullptr;
+            current=nullptr;
+            delete x;
+            return;
+        }
+       
+        Node* k=current;
+        current->prev->next=nullptr;
+        current=current->prev;
+        delete k;
+    }
+    void show(){
+        Node* k=head;
+        while(k!=nullptr){
+            cout<<k->data<<" ";
+            k=k->next;
+        }
+        cout<<"ended"<<endl;
+    }
+};
+int main()
+{
+    LinkedList* l = new LinkedList();
+
+l->insert(1);
+l->show();
+
+l->insert(3);
+l->show();
+
+l->insert(4);
+l->show();
+
+l->insert(5);
+l->show();
+
+l->delete1(1);
+l->show();
+
+l->delete1(1);
+l->show();
+
+l->delete1(3);
+l->show();
+
+l->delete1(4);
+l->show();
+
+l->delete1(5);
+l->show();
+
+l->insert(10);
+l->show();
+
+l->insert(11);
+l->show();
+
+l->insert(15);
+l->show();
+
+l->insert(12);
+l->show();
+
+l->delete3();
+l->show();
+l->insert(16);
+l->show();
+l->delete2();
+l->show();
+
+l->insert(8);
+l->show();
+    
+    
+}
+

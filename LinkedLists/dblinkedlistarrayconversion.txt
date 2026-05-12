@@ -1,0 +1,56 @@
+#include <iostream>
+# include<bits/stdc++.h>
+using namespace std;
+class Node{
+    public:
+    int data;
+    Node* next;
+    Node* prev;
+    public:
+    Node(){
+    }
+    Node(int data){
+        this->data=data;
+        this->next=nullptr;
+        this->prev=nullptr;
+    }
+};
+Node* create(int n,vector<int> &arr){
+    Node* head=nullptr;
+    Node* curr=nullptr;
+    for(int i=0;i<n;i++){
+        if(i==0){
+            Node* x=new Node(arr[0]);
+            head=x;
+            curr=x;
+        }
+        else{
+            Node* y=new Node(arr[i]);
+            curr->next=y;
+            y->prev=curr;
+            curr=y;
+        }
+    }
+    return head;
+}
+void show(Node* head){
+    Node* x=head;
+    while(x!=nullptr){
+        cout<<x->data<<" ";
+        x=x->next;
+    }
+}
+int main()
+{
+ int n;
+ cin>>n;
+ vector<int> arr;
+ for(int i=0;i<n;i++){
+     int x;
+     cin>>x;
+     arr.push_back(x);
+     
+ }
+ Node* head=create(n,arr);
+ show(head);
+}

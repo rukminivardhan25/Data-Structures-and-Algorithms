@@ -1,0 +1,5 @@
+=> think of linked list like head, middle part and tail. think of all 3 seperately while working
+=> delete ptr used to delete the object or node completely so that space is utilized properly
+=> Node* x=nullptr this means x points to the Node and currently it is pointing to nothing
+if we write like x->data then it thows error we need to some node pointer to that 
+=>while writing the code think like empty, single element , multiple elements 

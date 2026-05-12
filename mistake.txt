@@ -1,0 +1,3 @@
+1.  vector<int> arr(n);
+    creates a vector of size n all initialized to 0 and if we do push_back further then added at index n;
+    vector<in> arr; cretaes empty array
