@@ -1,0 +1,84 @@
+Problem Statement
+
+You are given the head of a singly linked list. Rearrange the list such that all nodes at even indices come first, followed by all nodes at odd indices, while maintaining the relative order within each group. Return the head of the modified list.
+
+(Indexing is 0-based: first node = even index, second node = odd index)
+
+🔹 Example Explanation
+👉 Given
+Linked List: 5 → 8 → 7 → 2 → 9 → 3
+Index positions:
+Index:        0   1   2   3   4   5
+Nodes:        5   8   7   2   9   3
+              E   O   E   O   E   O
+🔹 Step 1: Separate Nodes
+
+👉 Even index nodes:
+
+5 → 7 → 9
+
+👉 Odd index nodes:
+
+8 → 2 → 3
+🔹 Step 2: Combine
+
+👉 First even list, then odd list:
+
+5 → 7 → 9 → 8 → 2 → 3
+🔹 Final Output
+5 → 7 → 9 → 8 → 2 → 3
+🧠 Key Idea
+Traverse the list
+Group nodes based on index
+Maintain order within each group
+Attach odd list after even list
+
+solution-1:
+class Solution {
+public:
+    ListNode* oddEvenList(ListNode* head) {
+       if(head==nullptr || head->next==nullptr){
+        return head;
+       } 
+       ListNode* head1=head;
+       ListNode* head2=head->next;
+       ListNode* curr1=head;
+       ListNode* curr2=head->next;
+       int ele=0;
+       ListNode* curr=nullptr;
+       if(head->next->next!=nullptr){
+        curr=head->next->next;
+       }
+       while(curr!=nullptr){
+        if(ele==0){
+            head1->next=curr;
+            curr1=curr;
+            curr=curr->next;
+            
+        }
+        else if(ele==1){
+            head2->next=curr;
+            curr2=curr;
+            curr=curr->next;   
+        }
+        else{
+            if(ele%2==0){
+                curr1->next=curr;
+                curr1=curr;
+                curr=curr->next;
+            }
+            else{
+                curr2->next=curr;
+                curr2=curr;
+                curr=curr->next;
+            }
+        }
+        ele++;
+       }
+       curr1->next=head2;
+       curr2->next=nullptr;
+       return head1;
+    }
+};
+
+solution-2:

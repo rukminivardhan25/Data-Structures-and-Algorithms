@@ -1,0 +1,95 @@
+problem statemet:
+Problem Statement — Add Two Numbers
+
+You are given two non-empty linked lists representing two non-negative integers.
+The digits are stored in reverse order, and each of their nodes contains a single digit.
+
+Add the two numbers and return the sum as a linked list.
+
+You may assume the two numbers do not contain any leading zero, except the number 0 itself.
+
+🔹 Example Explanation
+👉 Given
+List A: 2 → 4 → 3  
+List B: 5 → 6 → 4
+
+👉 These represent numbers:
+
+342 and 465
+🔹 Step-by-Step Addition
+2 + 5 = 7        → write 7, carry 0  
+4 + 6 = 10       → write 0, carry 1  
+3 + 4 + 1 = 8    → write 8
+🔹 Result Linked List
+7 → 0 → 8
+
+👉 This represents:
+
+807
+🧠 Key Idea
+Traverse both linked lists together
+Add corresponding digits + carry
+Store (sum % 10)
+Carry forward (sum / 10)
+Continue until both lists end
+If carry remains → add one more node
+
+solution:
+class Solution {
+public:
+    ListNode* addTwoNumbers(ListNode* l1, ListNode* l2) {
+        ListNode* head=nullptr;
+        ListNode* current=nullptr;
+        int carry=0;
+        int value=0;
+        int e1=0;
+        while(l1!=nullptr && l2!=nullptr){
+            value=(carry+(l1->val)+(l2->val))%10;
+            carry=(carry+(l1->val)+(l2->val))/10;
+            if(e1==0){
+                ListNode* x=new ListNode(value);
+                head=x;
+                current=x;
+                e1++;
+            }
+            else{
+                 ListNode* x=new ListNode(value);
+                 current->next=x;
+                current=x;
+                e1++;
+            }
+            l1=l1->next;
+            l2=l2->next;
+        }
+        while(l1!=nullptr){
+            value=(carry+(l1->val))%10;
+            carry=(carry+(l1->val))/10;
+
+            ListNode* x=new ListNode(value);
+            current->next=x;
+            current=x;
+            e1++;
+            l1=l1->next;
+        }
+        while(l2!=nullptr){
+            value=(carry+(l2->val))%10;
+            carry=(carry+(l2->val))/10;
+
+            ListNode* x=new ListNode(value);
+            current->next=x;
+            current=x;
+            e1++;
+            l2=l2->next;
+        }
+        if(carry==1){
+            ListNode* x=new ListNode(carry);
+            current->next=x;
+            current=x;
+        }
+        return head;
+    }
+};
+
+Time Complexity: O(max(m,n))where m is length of a and n is length of b.
+
+Space Complexity: O(max(m,n))where m is length of a and n is length of b.

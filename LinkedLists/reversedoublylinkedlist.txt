@@ -1,0 +1,5 @@
+
+question-1:Reverse a doubly linked list using a stack (better solution)
+question-2:Reverse a doubly linked list by swapping pointers (optimal solution)
+
+question-2 solution:
