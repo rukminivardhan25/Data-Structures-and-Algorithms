@@ -1,0 +1,55 @@
+Problem Statement
+
+You are given a positive integer represented as a singly linked list. Your task is to add 1 to the number, effectively incrementing it by one.
+
+The digits are stored in such a way that the most significant digit is at the head of the linked list, and the least significant digit is at the tail.
+
+Example 1
+Input:
+
+Linked List:
+6 → 8 → 9
+
+Output:
+
+6 → 9 → 0
+
+Explanation:
+
+The number formed by the linked list is 689
+
+👉 After adding 1:
+689 + 1 = 690
+
+So the updated linked list becomes:
+6 → 9 → 0
+
+Example 2
+Input:
+
+Linked List:
+9 → 9 → 9
+
+Output:
+
+1 → 0 → 0 → 0
+
+Explanation:
+
+The number formed is 999
+
+👉 After adding 1:
+999 + 1 = 1000
+
+Since carry is generated, a new node is added at the front
+
+Final linked list:
+1 → 0 → 0 → 0
+
+
+solution-1:
+find the original numbera nd add one and then again cerate another linked list.
+This is optimal time wise but uses extra space for the new linked list.
+
+solution-2:
+reverse the linked list, keep add 1 and then reverse again it is similar to (add-2-numbers.txt)
