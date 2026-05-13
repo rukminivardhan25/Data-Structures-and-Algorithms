@@ -1,0 +1,127 @@
+Problem Statement
+
+You are given a singly linked list containing integer values and an integer K.
+
+Your task is to remove the Kth node from the end of the linked list (using 0-based indexing) and return the head of the modified list.
+
+In 0-based indexing from the end:
+K = 0 → last node
+K = 1 → second last node
+and so on
+✅ Example 1
+Input:
+
+Linked List:
+5 → 18 → 4 → 5 → 7 → 2
+K = 1
+
+Output:
+
+5 → 18 → 4 → 5 → 2
+
+Explanation:
+
+Count nodes from the end (0-based):
+
+0 → 2
+1 → 7 ❌
+
+The node with value 7 is the 1st node from the end, so it is removed.
+
+👉 Final list:
+5 → 18 → 4 → 5 → 2
+
+✅ Example 2
+Input:
+
+Linked List:
+3 → 2100 → 200 → 300
+K = 2
+
+Output:
+
+3 → 200 → 300
+
+Explanation:
+
+From the end:
+
+0 → 300
+1 → 200
+2 → 2100 ❌
+
+The node with value 2100 is removed.
+
+👉 Final list:
+3 → 200 → 300
+
+✅ Example 3 (Edge Case – Important)
+Input:
+
+Linked List:
+10 → 20 → 30 → 40
+K = 3
+
+Output:
+
+20 → 30 → 40
+
+Explanation:
+
+From the end:
+
+0 → 40
+1 → 30
+2 → 20
+3 → 10 ❌ (head node)
+
+The head node is removed.
+
+👉 Final list:
+20 → 30 → 40
+
+solution-1:
+class Solution {
+public:
+    ListNode* removeNthFromEnd(ListNode* head, int n) {
+        int k=0;
+        ListNode* x=head;
+        while(x!=nullptr){
+            k++;
+            x=x->next;
+        }
+        x=head;
+        int p=k-n+1;
+        if(p==1){
+            return head->next;
+        }
+        for(int i=1;i<p-1;i++){
+            x=x->next;
+        }
+        x->next=x->next->next;
+        return head;
+    }
+};
+
+solution-2:
+class Solution {
+public:
+    ListNode* removeNthFromEnd(ListNode* head, int n) {
+        ListNode* x=head;
+        ListNode* y=head;
+        for(int i=0;i<n;i++){
+            x=x->next;
+        }
+        if(x==nullptr){
+            return head->next;
+        }
+        while(x->next!=nullptr){
+            x=x->next;
+            y=y->next;
+        }
+        y->next=y->next->next;
+        return head;
+    }
+};
+in this approach we use 2 pointer to create a gap of k between n and when one reaches the last node
+then other will be at the n+1 node from the end

@@ -1,0 +1,96 @@
+🔹 Problem Statement
+
+You have a linked list, and each node contains an integer value (0, 1, or 2).
+
+Your task is to sort the linked list in non-decreasing order and return the head of the sorted linked list.
+
+🔹 Example
+👉 Input
+Linked List: 1 → 2 → 0 → 0 → 2 → 1 → 0
+🔹 Explanation
+
+👉 Count or rearrange nodes:
+
+Number of 0’s → 3
+Number of 1’s → 2
+Number of 2’s → 2
+🔹 Output
+0 → 0 → 0 → 1 → 1 → 2 → 2
+🧠 Key Idea
+Only values are 0, 1, 2
+So instead of general sorting → use counting or grouping
+Rearrange nodes in order:
+0s → 1s → 2s
+
+
+solution-1:
+count all 0s 1s and 2s and create a linked list
+
+solution 2
+inplace pointers arragement
+class Solution {
+public:
+    ListNode* sortList(ListNode* head) {
+        if(head == nullptr || head->next == nullptr){
+            return head;
+        }
+
+        ListNode* zeroHead = nullptr;
+        ListNode* zeroTail = nullptr;
+
+        ListNode* oneHead = nullptr;
+        ListNode* oneTail = nullptr;
+
+        ListNode* twoHead = nullptr;
+        ListNode* twoTail = nullptr;
+
+        ListNode* temp = head;
+
+        while(temp != nullptr){
+            if(temp->val == 0){
+                if(zeroHead == nullptr){
+                    zeroHead = zeroTail = temp;
+                } else {
+                    zeroTail->next = temp;
+                    zeroTail = temp;
+                }
+            }
+            else if(temp->val == 1){
+                if(oneHead == nullptr){
+                    oneHead = oneTail = temp;
+                } else {
+                    oneTail->next = temp;
+                    oneTail = temp;
+                }
+            }
+            else{
+                if(twoHead == nullptr){
+                    twoHead = twoTail = temp;
+                } else {
+                    twoTail->next = temp;
+                    twoTail = temp;
+                }
+            }
+            temp = temp->next;
+        }
+
+        // Connect lists
+        if(zeroTail != nullptr){
+            zeroTail->next = (oneHead != nullptr) ? oneHead : twoHead;
+        }
+
+        if(oneTail != nullptr){
+            oneTail->next = twoHead;
+        }
+
+        if(twoTail != nullptr){
+            twoTail->next = nullptr;
+        }
+
+        // Return head
+        if(zeroHead != nullptr) return zeroHead;
+        if(oneHead != nullptr) return oneHead;
+        return twoHead;
+    }
+};
+
