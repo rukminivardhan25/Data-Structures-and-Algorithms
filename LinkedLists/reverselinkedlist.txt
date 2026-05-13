@@ -1,0 +1,60 @@
+Problem Statement
+
+You have a singly linked list of integers, and your task is to reverse the linked list.
+
+Example 1
+Input:
+
+Linked List:
+100 → 200 → 300
+
+Output:
+
+300 → 200 → 100
+
+Explanation:
+
+Given Linked List:
+100 → 200 → 300
+
+After reversing, the order of nodes becomes opposite.
+
+👉 Final Linked List:
+300 → 200 → 100
+
+Example 2
+Input:
+
+Linked List:
+40 → 1 → 2 → 3
+
+Output:
+
+3 → 2 → 1 → 40
+
+Explanation:
+
+Given Linked List:
+40 → 1 → 2 → 3
+
+Reversing the list means changing direction of links.
+
+👉 Final Linked List:
+3 → 2 → 1 → 40
+
+solution(optimal):
+class Solution {
+public:
+    ListNode* reverseList(ListNode* head) {
+       ListNode* x=head;
+       ListNode* prev=nullptr;
+       while(x!=nullptr){
+        ListNode* temp=x->next;
+        ListNode* temp1=x;
+        x->next=prev;
+        prev=temp1;
+        x=temp;
+       }
+       return prev;
+    }
+};

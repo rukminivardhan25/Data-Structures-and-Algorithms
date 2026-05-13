@@ -1,0 +1,77 @@
+Problem Statement
+
+You are given the head of a linked list. Delete the middle node, and return the head of the modified linked list.
+
+If there are two middle nodes, delete the second middle node.
+
+Example 1
+Input:
+
+Linked List:
+1 → 2 → 3 → 4 → 5
+
+Output:
+
+1 → 2 → 4 → 5
+
+Explanation:
+
+The list has 5 nodes (odd length)
+
+👉 Middle node = 3
+
+So we delete node 3
+
+Final list:
+1 → 2 → 4 → 5
+
+Example 2
+Input:
+
+Linked List:
+1 → 2 → 3 → 4 → 5 → 6
+
+Output:
+
+1 → 2 → 3 → 5 → 6
+
+Explanation:
+
+The list has 6 nodes (even length)
+
+Two middle nodes: 3 and 4
+
+👉 As per condition, delete the second middle node → 4
+
+Final list:
+1 → 2 → 3 → 5 → 6
+
+solution:
+class Solution {
+public:
+    ListNode* deleteMiddle(ListNode* head) {
+        ListNode* head1=head;
+        ListNode* head2=head;
+        ListNode* prev=nullptr;
+        if(head->next==nullptr){
+            return nullptr;
+        }
+        while(head1!=nullptr){
+            if(head1->next==nullptr){
+                head1=nullptr;
+            }
+            else if(head1->next->next==nullptr){
+                prev=head2;
+                head2=head2->next;
+                head1=nullptr;
+            }
+            else{
+                prev=head2;
+                head2=head2->next;
+                head1=head1->next->next;
+            }
+        }
+        prev->next=prev->next->next;
+        return head;
+    }
+};
