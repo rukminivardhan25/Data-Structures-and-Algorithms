@@ -81,6 +81,68 @@ next once cycle is detecetd make one pointer equal to head and keep moving both 
 now where they meet is teh start of teh cycle
 
 why is this working?
+Why Floyd’s Cycle Detection Works
+Key Idea
+
+Two pointers move at different speeds:
+
+Slow → 1 step
+Fast → 2 steps
+Step 1: Why they meet (Cycle Detection)
+If there is no cycle → fast reaches NULL
+If there is a cycle → fast will eventually catch slow
+
+👉 Because fast is moving faster inside a loop
+
+Step 2: What happens when they meet
+
+Let:
+
+Distance from head to cycle start = x
+Distance from cycle start to meeting point = y
+Cycle length = L
+Key Relation
+
+When they meet:
+
+Slow distance = x + y
+Fast distance = x + y + kL
+
+Since fast moves twice as fast:
+
+2(x + y) = x + y + kL
+
+Solving:
+
+x + y = kL
+x = kL - y
+Step 3: Meaning of this result
+
+👉 kL - y is the distance from meeting point → cycle start
+
+So:
+
+Distance (head → cycle start) = x
+Distance (meeting point → cycle start) = x
+Step 4: Why resetting works
+
+After meeting:
+
+Move slow → head
+Keep fast → meeting point
+
+Now move both one step at a time:
+
+Slow travels x steps → reaches start
+Fast also travels x steps → reaches start
+
+👉 They meet at cycle starting node
+
+🎯 Final Conclusion
+
+👉 After first collision, both pointers are at equal distance from the cycle start
+👉 Moving them at same speed guarantees meeting at the start node
+
 
 
 

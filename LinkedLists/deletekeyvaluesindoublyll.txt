@@ -1,0 +1,51 @@
+
+Delete All Occurrences in a Doubly Linked List
+📌 Problem Statement
+
+Given the head of a doubly linked list and a value x, your task is to delete all nodes from the list that have data equal to x.
+
+Return the head of the modified doubly linked list after removing all such nodes.
+
+🧠 Note
+Each node in a doubly linked list contains:
+A pointer to the next node
+A pointer to the previous node
+While deleting a node, both next and prev pointers must be updated properly.
+⚙️ Constraints
+1≤N≤10
+4
+0≤Node Data≤10
+7
+
+Where:
+
+N is the number of nodes in the list
+Node Data represents the value stored in each node
+
+ps:check geeks for geeks for the problem statement
+
+solution:
+class Solution {
+  public:
+
+    // Function to delete a specified node from the linked list
+    Node* deleteAllOccurOfX(Node* head, int x) {
+        Node* curr=head;
+        while(curr!=nullptr){
+            if(curr->data==x){
+                if(curr->prev==nullptr){
+                    head=curr->next;
+                    head->prev=nullptr;
+                }
+                else{
+                    curr->prev->next=curr->next;
+                    if(curr->next!=nullptr){
+                        curr->next->prev=curr->prev;
+                    }
+                }
+            }
+            curr=curr->next;
+        }
+        return head;
+    }
+};
