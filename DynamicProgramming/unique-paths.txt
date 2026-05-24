@@ -1,0 +1,161 @@
+Problem Statement
+
+You are given a rectangular grid consisting of m rows and n columns.
+
+Each cell in the grid represents a position that you can stand on.
+
+You are initially placed at the top-left corner of the grid, i.e., position (0, 0).
+Your goal is to reach the bottom-right corner, i.e., position (m - 1, n - 1).
+🚶 Movement Rules
+
+From any cell (i, j), you are allowed to move only in two directions:
+
+Right → (i, j + 1)
+(Move horizontally to the next column)
+Down ↓ (i + 1, j)
+(Move vertically to the next row)
+
+❌ You cannot move left, up, or diagonally.
+
+🎯 Objective
+
+You need to compute:
+
+👉 Total number of distinct (unique) paths from the starting cell (0,0) to the destination cell (m-1,n-1).
+
+A path is considered unique if the sequence of moves is different.
+
+⚠️ Important Observations
+You must reach the destination using only valid moves.
+You cannot go outside the grid boundaries.
+Each path is a combination of right and down moves.
+📊 Detailed Example 1
+Input
+
+m = 2, n = 3
+
+Grid Representation
+(0,0) → (0,1) → (0,2)
+  ↓        ↓        ↓
+(1,0) → (1,1) → (1,2)
+Goal
+
+Reach from (0,0) to (1,2)
+
+All Possible Paths
+
+Let’s trace each path step by step:
+
+✅ Path 1
+
+(0,0) → (0,1) → (1,1) → (1,2)
+Moves: Right → Down → Right
+
+✅ Path 2
+
+(0,0) → (1,0) → (1,1) → (1,2)
+Moves: Down → Right → Right
+
+✅ Path 3
+
+(0,0) → (0,1) → (0,2) → (1,2)
+Moves: Right → Right → Down
+
+✅ Final Answer
+
+Total unique paths = 3
+
+📊 Detailed Example 2
+Input
+
+m = 1, n = 4
+
+Grid
+(0,0) → (0,1) → (0,2) → (0,3)
+Explanation
+Only one row exists.
+You can only move right.
+✅ Path
+
+(0,0) → (0,1) → (0,2) → (0,3)
+
+✅ Final Answer
+
+Total unique paths = 1
+
+🧠 Core Idea Behind the Problem
+
+Think like this:
+
+👉 To reach any cell (i, j), you must come from:
+
+Top → (i-1, j)
+Left → (i, j-1)
+
+So,
+
+👉 Number of ways to reach (i, j) =
+ways from top + ways from left
+
+solution-1:
+recursion:
+class Solution {
+public:
+    int uniquepaths1(int m,int n){
+        if(n==1){
+           return 1; 
+        }
+        if(m==1){
+            return 1;
+        }
+        return uniquepaths1(m-1,n)+uniquepaths1(m,n-1);
+    }
+    int uniquePaths(int m, int n) {
+        return uniquepaths1(m,n);
+    }
+};
+
+solution-2:
+memoization
+class Solution {
+public:
+    int uniquepaths1(int m,int n,vector<vector<int>> &dp){
+        if(n==1){
+           dp[m][n]=1; 
+           return 1; 
+        }
+        if(m==1){
+            dp[m][n]=1;
+            return 1;
+        }
+        if(dp[m][n]!=0){
+            return dp[m][n];
+        }
+        dp[m][n]=uniquepaths1(m-1,n,dp)+uniquepaths1(m,n-1,dp);
+        return dp[m][n];
+    }
+    int uniquePaths(int m, int n) {
+        vector<vector<int>> dp(m+1,vector<int>(n+1,0));
+        return uniquepaths1(m,n,dp);
+    }
+};
+solution-3:
+tabulation
+class Solution {
+public:
+    int uniquePaths(int m, int n) {
+        vector<vector<int>> dp(m+1,vector<int>(n+1,0));
+        for(int i=0;i<n;i++){
+            dp[0][i]=1;
+        }
+        for(int j=0;j<m;j++){
+            dp[j][0]=1;
+        }
+        for(int i=1;i<m;i++){
+            for(int j=1;j<n;j++){
+                dp[i][j]=dp[i-1][j]+dp[i][j-1];
+            }
+        }
+        return dp[m-1][n-1];
+    }
+};

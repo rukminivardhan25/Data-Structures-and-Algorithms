@@ -65,3 +65,13 @@ public:
         return ans;
     }
 };
+
+Sub problem: to understand memoization
+yes for the given problem we need to end the n-2th index day 
+sore as max for 3 skills. at the last day we can able to end with
+some skill which can give the max score. 
+we cant do greedy approach that is picking max scored skill on a day because 
+here 2 consecutive days should not have same skill. 
+ps: memoization is not implemented here.
+
+
