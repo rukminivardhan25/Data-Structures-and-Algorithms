@@ -1,0 +1,101 @@
+Problem Statement (Based on your concept)
+🧩 Climbing Stairs Problem
+
+👉 You are given a staircase with n steps.
+
+At each step, you can either:
+climb 1 step, or
+climb 2 steps
+
+👉 Your task is to find the total number of distinct ways to reach the top of the staircase.
+
+📥 Input
+An integer n (number of steps)
+📤 Output
+Return the number of distinct ways to reach step n
+📌 Example
+
+Input:
+
+n = 3
+
+Output:
+
+3
+💡 Explanation
+
+The possible ways are:
+
+1 + 1 + 1
+1 + 2
+2 + 1
+
+So total ways = 3
+
+recursion:
+class Solution {
+public:
+    int climbStairs(int n) {
+        if(n==0){
+            return 1;
+        }
+        if(n==1){
+            return 1;
+        }
+        return climbStairs(n-1)+climbStairs(n-2);
+    }
+};
+
+memoization:
+class Solution {
+public:
+    int climbStairs1(int n,vector<int> &dp) {
+        if(n<0){
+            return 0;
+        }
+        if(n==0){
+            dp[0]=1;
+            return 1;
+        }
+        if(dp[n]!=0){
+            return dp[n];
+        }
+        dp[n]=climbStairs1(n-1,dp)+climbStairs1(n-2,dp);
+        return dp[n];
+    }
+    int climbStairs(int n){
+        vector<int> dp(n+1,0);
+        int ans=climbStairs1(n,dp);
+        return ans;
+    }
+};
+to be at the 0th step there is a way reaching it that is by not moving
+there is no other way to reach n<0 so 0 ways as there may not even 
+steps exist.
+now from the code we can tell that the appproach is top-down as
+we need to go from the top to the bottom building the solution from previous
+sub problems solution and storing and using those values
+
+tabulation:
+int climbStairs(int n){
+        vector<int> dp(n+1,0);
+        dp[0]=1;
+        dp[1]=1;
+        for(int i=2;i<=n;i++){
+            dp[i]=dp[i-1]+dp[i-2];
+        }
+        return dp[n];
+    }
+
+    method-2 using no extra space
+    int climbStairs(int n){
+        vector<int> dp(n+1,0);
+       int a=1;
+       int b=1;
+        for(int i=2;i<=n;i++){
+            int temp=b;
+            b=a+b;
+            a=temp;
+        }
+        return b;
+    }
