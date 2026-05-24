@@ -1,0 +1,93 @@
+Problem Name
+
+House Robber 1
+
+📘 Problem Statement
+
+Imagine you're a thief trying to steal money from houses on a street.
+
+Each house has some cash, but here's the catch:
+
+👉 If you rob two adjacent houses, an alarm goes off and the police get called.
+
+📊 Input
+
+You are given an array:
+
+arr[]
+arr[i] represents the amount of money in the i-th house
+🎯 Goal
+
+👉 Find the maximum amount of money you can steal
+
+⚠️ Constraint:
+You cannot rob two adjacent houses
+
+🧠 What You Need to Decide
+
+At every house, you have 2 choices:
+
+✅ Pick the house
+Then you must skip the next one
+❌ Do not pick the house
+Move to next house
+🧪 Example 1
+Input:
+arr = [30, 40, 10, 50]
+Output:
+90
+🔍 Explanation
+
+Best choice:
+
+👉 Pick house 2 and house 4
+
+40 + 50 = 90
+
+Other options:
+
+30 + 10 + ? ❌ (adjacent conflict)
+30 + 50 = 80 ❌ (less than 90)
+
+👉 Maximum = 90
+
+🧪 Example 2
+Input:
+arr = [20, 70, 90, 30, 10, 50]
+Output:
+160
+🔍 Explanation
+
+Best choice:
+
+👉 Pick houses:
+
+1st → 20
+3rd → 90
+6th → 50
+20 + 90 + 50 = 160
+
+👉 Maximum = 160
+
+⚠️ Constraints
+1 <= n <= 10^5
+0 <= arr[i] <= 200
+
+solution-direct space optimized tabulation 
+class Solution {
+public:
+
+    int rob(vector<int>& nums) {
+        int prev2=0;
+        int prev1=nums[0];
+        for(int i=1;i<nums.size();i++){
+            int temp=prev1;
+            prev1=max(prev2+nums[i],prev1);
+            prev2=temp;
+        }
+        return prev1;
+    }
+};
+recursion:
+this problem can be solved through sub problems. so we can use the 
+recursion approach. So can be definietly optimized using dp.

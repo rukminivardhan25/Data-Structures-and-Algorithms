@@ -1,0 +1,73 @@
+House Robber 2
+Problem Statement :
+
+You're an expert thief scheming to rob houses along a circular street. Each house has a specific amount of money hidden.
+
+The twist is that all the houses form a circle, with the first house being next to the last one.
+
+Additionally, neighboring houses have a security system that calls the police if two adjacent houses are burglarized on the same night.
+
+Given an integer array ‘arr’ representing the amount of money in each house, your task is to find the maximum amount of money you can steal tonight without triggering the police.
+
+Example 1:
+Input:
+
+12
+450 20 10 70
+
+Output:
+
+1
+90
+
+Explanation:
+
+Steal from house number 2, then proceed to house number 4.
+
+The total amount you can steal without triggering the alarm is:
+
+20 + 70 = 90
+Example 2:
+Input:
+
+12
+640 30 50 100 10 20
+
+Output:
+
+1
+150
+
+Explanation:
+
+Steal from house number 2, then move on to house number 4, and finally target house number 6.
+
+The total amount of money you can steal without setting off the alarm is:
+
+30 + 100 + 20 = 150
+
+solution:
+class Solution {
+public:
+    int rob(vector<int>& nums) {
+        int prev1=nums[0];
+        int prev2=0;
+        for(int i=1;i<nums.size()-1;i++){
+            int temp=prev1;
+            prev1=max(prev2+nums[i],prev1);
+            prev2=temp;
+        }
+        int ans=prev1;
+        if(nums.size()>1){
+            int prev3=nums[1];
+            int prev4=0;
+            for(int i=2;i<nums.size();i++){
+                int temp2=prev3;
+                prev3=max(prev4+nums[i],prev3);
+                prev4=temp2;
+            }
+            ans=max(prev1,prev3);
+        }
+        return ans;
+    }
+};
