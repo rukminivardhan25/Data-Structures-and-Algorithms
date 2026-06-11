@@ -1,0 +1,115 @@
+
+
+
+
+recursion method:
+class Solution {
+  public:
+  bool check(vector<int>& arr,int i,int total){
+      if(i==-1){
+          return (total==0);
+      }
+      if(total==0){
+          return true;
+      }
+      bool pick=false;
+      if(arr[i]<=total){
+        pick=check(arr,i-1,total-arr[i]);
+      }
+     
+       pick= pick||check(arr,i-1,total);
+       return pick;
+  }
+    bool checkSubsequenceSum(vector<int>& arr, int k) {
+        int n=arr.size();
+        vector<vector<int>> dp(n,vector<int>(k+1,-1));
+        
+        return check(arr,n-1,k);
+    }
+};
+time complexity in recursion technique is o(2*n)
+memoization:
+class Solution {
+  public:
+  bool check(vector<int>& arr,int i,int total,vector<vector<int>>& dp){
+      if(i==-1){
+          return (total==0);
+      }
+      if(dp[i][total]!=-1){
+      if(dp[i][total]==1){
+          return true;
+      }
+      else{
+          return false;
+      }
+      }
+      if(total==0){
+          return true;
+      }
+      bool pick=false;
+      if(arr[i]<=total){
+        pick=check(arr,i-1,total-arr[i],dp);
+      }
+     
+       bool pick2=check(arr,i-1,total,dp);
+       dp[i][total]=pick||pick2;
+       return pick||pick2;
+       
+  }
+    bool checkSubsequenceSum(vector<int>& arr, int k) {
+        int n=arr.size();
+        vector<vector<int>> dp(n,vector<int>(k+1,-1));
+        
+        return check(arr,n-1,k,dp);
+    }
+};
+
+here complexity is 0(n*k)
+how can we understand this. See basically in this code we are trying to fill the dp table not 
+entirely always but at worst case we fill the entire table. Filling the dp table is not the problem
+but we do that in this memoization technique. is the value in the dp matrix cell is valid 
+then the netire steps do not called which stops recalculating the previously calculated values.
+so here complexity is o(n*k) 
+
+Tabulation:
+ bool checkSubsequenceSum(vector<int>& arr, int k) {
+        int n=arr.size();
+        vector<vector<int>> dp(n,vector<int>(k+1,-1));
+        //sum==0 is possible for all n like by considering no element
+        for(int i=0;i<n;i++){
+            dp[i][0]=1;
+        }
+        for(int i=1;i<=k;i++){
+            if(arr[0]==i){
+                dp[0][i]=1;
+            }
+            else{
+                dp[0][i]=0;
+            }
+        }
+        //now we will try to fill the entire table
+        //for an i till that index we try to fiqure out whether there exist
+        //a sunset with sum k from k=1 to k
+        for(int i=1;i<n;i++){
+            for(int j=1;j<=k;j++){
+                int check1=0;//considering the current
+                if(arr[i]<=j){
+                    check1=dp[i-1][j-arr[i]];
+                }
+                int check2=dp[i-1][j];
+            
+            if(check1+check2>=1){
+                dp[i][j]=1;
+            }
+            else{
+                dp[i][j]=0;
+            }
+            }
+        }
+        if(dp[n-1][k]==1){
+            return true;
+        }
+        else{
+            return false;
+        }
+    }
