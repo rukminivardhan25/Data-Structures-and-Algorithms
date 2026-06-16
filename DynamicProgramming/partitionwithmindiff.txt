@@ -1,0 +1,118 @@
+Problem Statement
+
+You are given an array arr of n non-negative integers. Partition the array into two subsets such that the absolute difference between the sums of the two subsets is minimized.
+
+Return the minimum possible absolute difference.
+
+🔥 1. Recursion Code
+#include <bits/stdc++.h>
+using namespace std;
+
+int f(int index, int sum1, int sum2, vector<int>& arr) {
+
+    if(index == 0)
+        return abs(sum1 - sum2);
+
+    int pick1 = f(index-1, sum1 + arr[index], sum2, arr);
+
+    int pick2 = f(index-1, sum1, sum2 + arr[index], arr);
+
+    return min(pick1, pick2);
+}
+
+int minSubsetSumDifference(vector<int>& arr, int n) {
+
+    return f(n-1, 0, 0, arr);
+}
+🚀 2. Tabulation Code
+#include <bits/stdc++.h>
+using namespace std;
+
+int minSubsetSumDifference(vector<int>& arr, int n) {
+
+    int sum = 0;
+    for(int i = 0; i < n; i++)
+        sum += arr[i];
+
+    int k = sum;
+
+    vector<vector<int>> dp(n, vector<int>(k+1, 0));
+
+    for(int i = 0; i < n; i++)
+        dp[i][0] = 1;
+
+    if(arr[0] <= k)
+        dp[0][arr[0]] = 1;
+
+    for(int i = 1; i < n; i++) {
+        for(int total = 1; total <= k; total++) {
+
+            int not_pick = dp[i-1][total];
+
+            int pick = 0;
+            if(arr[i] <= total)
+                pick = dp[i-1][total - arr[i]];
+
+            dp[i][total] = pick || not_pick;
+        }
+    }
+
+    int ans = INT_MAX;
+
+    for(int x = 0; x <= k; x++) {
+        if(dp[n-1][x]) {
+            int diff = abs((sum - x) - x);
+            ans = min(ans, diff);
+        }
+    }
+
+    return ans;
+}
+🧱 3. Space Optimized Tabulation Code
+#include <bits/stdc++.h>
+using namespace std;
+
+int minSubsetSumDifference(vector<int>& arr, int n) {
+
+    int sum = 0;
+    for(int i = 0; i < n; i++)
+        sum += arr[i];
+
+    int k = sum;
+
+    vector<int> prev(k+1, 0), cur(k+1, 0);
+
+    prev[0] = 1;
+
+    if(arr[0] <= k)
+        prev[arr[0]] = 1;
+
+    for(int i = 1; i < n; i++) {
+
+        cur[0] = 1;
+
+        for(int total = 1; total <= k; total++) {
+
+            int not_pick = prev[total];
+
+            int pick = 0;
+            if(arr[i] <= total)
+                pick = prev[total - arr[i]];
+
+            cur[total] = pick || not_pick;
+        }
+
+        prev = cur;
+    }
+
+    int ans = INT_MAX;
+
+    for(int x = 0; x <= k; x++) {
+        if(prev[x]) {
+            int diff = abs((sum - x) - x);
+            ans = min(ans, diff);
+        }
+    }
+
+    return ans;
+}

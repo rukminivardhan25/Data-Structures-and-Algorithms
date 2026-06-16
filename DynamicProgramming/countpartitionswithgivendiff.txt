@@ -1,0 +1,58 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+class solution {
+    public:
+    int count_partitions(int n, int d, vector<int>& arr) {
+        int target=0;
+        for(int i=0;i<n;i++){
+            target=target+arr[i];
+        }
+        int req=target/2;
+        vector<vector<int>> dp(n,vector<int>(req+1,0));
+        for(int i=0;i<n;i++){
+            if(arr[i]==0){
+                if(i==0){
+                    dp[i][0]=2;
+                }
+                else{
+                    dp[i][0]=dp[i-1][0]*2;
+                }
+            }
+            else{
+                if(i==0){
+                    dp[i][0]=1;
+                }
+                else{
+                    dp[i][0]=dp[i-1][0];
+                }
+            }
+            
+        }
+        for(int i=1;i<=req;i++){
+            if(arr[0]==i){
+                dp[0][i]=1;
+            }
+        }
+        for(int i=1;i<n;i++){
+            for(int j=1;j<=req;j++){
+                int count=0;
+                if(arr[i]<=j){
+                    count=count+dp[i-1][j-arr[i]];
+                }
+                count=count+dp[i-1][j];
+                dp[i][j]=count;
+            }
+        }
+        int ans=0;
+        for(int i=0;i<=req;i++){
+            int p=target-i;
+            if(abs(p-i)==d){
+                ans=ans+dp[n-1][i];
+            }
+        }
+        return ans;
+    }
+};
+
+
