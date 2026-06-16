@@ -1,0 +1,1105 @@
+this is a leetcode problem
+
+recursion approach:
+class Solution {
+public:
+int f(int r,int c1,int c2,vector<vector<int>> &grid,vector<vector<int>> &grid1){
+    int m=grid.size();
+    int n=grid[0].size();
+    if (c1 < 0 || c2 < 0 || c1 >= n || c2 >= n){
+        return -1e9;
+    }
+
+    if(r==m-1){
+        if(c1==c2){
+            return grid[r][c1];
+        }
+        else{
+            return grid[r][c1]+grid[r][c2];
+        }
+    }
+    int ans=INT_MIN;
+    int val;
+    if(c1==c2){
+        val=grid[r][c1];
+    }
+    else{
+        val=grid[r][c1]+grid[r][c2];
+    }
+    for(int i=-1;i<2;i++){
+        for(int j=-1;j<2;j++){
+            int ans1=val+f(r+1,c1+i,c2+j,grid,grid1);
+            ans=max(ans1,ans);
+        }
+    }
+    return ans;
+}
+    int cherryPickup(vector<vector<int>>& grid) {
+       int m=grid.size();
+       int n=grid[0].size();
+       vector<vector<int>> grid1(m,vector<int>(n,-1));
+        return f(0,0,n-1,grid,grid1);
+    }
+};
+
+
+memoization:
+class Solution {
+public:
+int f(int r,int c1,int c2,vector<vector<int>> &grid,vector<vector<vector<int>>> &grid1){
+    int m=grid.size();
+    int n=grid[0].size();
+    if (c1 < 0 || c2 < 0 || c1 >= n || c2 >= n){
+        return -1e9;
+    }
+    if(grid1[r][c1][c2]!=-1){
+        return grid1[r][c1][c2];
+    }
+    if(r==m-1){
+        if(c1==c2){
+            return grid[r][c1];
+        }
+        else{
+            return grid[r][c1]+grid[r][c2];
+        }
+    }
+    int ans=INT_MIN;
+    int val;
+    if(c1==c2){
+        val=grid[r][c1];
+    }
+    else{
+        val=grid[r][c1]+grid[r][c2];
+    }
+    for(int i=-1;i<2;i++){
+        for(int j=-1;j<2;j++){
+
+            int ans1=val+f(r+1,c1+i,c2+j,grid,grid1);
+            ans=max(ans1,ans);
+        }
+    }
+    grid1[r][c1][c2]=ans;
+    return ans;
+}
+    int cherryPickup(vector<vector<int>>& grid) {
+       int m=grid.size();
+       int n=grid[0].size();
+       vector<vector<vector<int>>> grid1(
+    m, vector<vector<int>>(n, vector<int>(n, -1))
+);
+        return f(0,0,n-1,grid,grid1);
+    }
+};
+
+Got it — let’s slow down and rebuild the idea **very simply**, step by step. No code first, just pure understanding.
+
+---
+
+# 🧠 Step 1: What are we actually doing?
+
+You have:
+
+* Charlie (left side)
+* Jack (right side)
+
+👉 Both are moving **down together, row by row**
+
+So imagine:
+
+```
+Row 0 → Row 1 → Row 2 → ... → Row m-1
+```
+
+At each row:
+
+* Charlie is at column `j1`
+* Jack is at column `j2`
+
+---
+
+# 🎯 Step 2: What is our goal?
+
+At every row:
+
+* Collect chocolates
+* Then move to next row
+* Finally → maximize total chocolates
+
+---
+
+# 🔥 Step 3: Think like this (VERY IMPORTANT)
+
+👉 Instead of thinking about full paths
+👉 Think **one step at a time**
+
+We ask:
+
+> ❓ "If I am currently at row `i`, columns `(j1, j2)`,
+> what is the maximum chocolates I can collect from here till the end?"
+
+---
+
+# 🧠 Step 4: Define the function
+
+```cpp
+f(i, j1, j2)
+```
+
+👉 Means:
+
+> Maximum chocolates from row `i` to bottom
+> when Charlie is at `j1` and Jack is at `j2`
+
+---
+
+# 🧩 Step 5: What happens at one step?
+
+At position `(i, j1, j2)`:
+
+## 1. Collect chocolates NOW
+
+* If same cell → take once
+* Else → take both
+
+---
+
+## 2. Move to next row
+
+Both can move:
+
+| Move | Meaning  |
+| ---- | -------- |
+| -1   | left     |
+| 0    | straight |
+| +1   | right    |
+
+👉 So:
+
+* Charlie → 3 choices
+* Jack → 3 choices
+
+👉 Total = **9 possibilities**
+
+---
+
+# 💥 Step 6: The KEY IDEA
+
+From `(i, j1, j2)`:
+
+👉 Try all 9 moves
+👉 Go to next row `(i+1)`
+
+Example moves:
+
+```
+(j1-1, j2-1)
+(j1-1, j2)
+(j1-1, j2+1)
+...
+(j1+1, j2+1)
+```
+
+---
+
+# 🧠 Step 7: Recurrence (THIS IS THE HEART)
+
+```
+Answer =
+current chocolates
++
+maximum of all 9 recursive calls
+```
+
+---
+
+# 🎯 Step 8: Base case (ending condition)
+
+When we reach last row:
+
+👉 No more moves
+👉 Just collect chocolates
+
+---
+
+# 🔥 Step 9: Full intuition in ONE LINE
+
+> At every step, try all possible moves for both people and choose the path that gives maximum chocolates.
+
+---
+
+# 🧠 SUPER SIMPLE ANALOGY
+
+Imagine:
+
+👉 Two friends walking down a staircase
+👉 At each step:
+
+* They can move slightly left/right
+* They pick chocolates
+
+👉 You are asking:
+
+> “What is the best way for both to walk so total chocolates is maximum?”
+
+---
+
+# ⚠️ WHY 3 VARIABLES?
+
+Because:
+
+* Row matters → `i`
+* Charlie position → `j1`
+* Jack position → `j2`
+
+👉 That’s why:
+
+```
+f(i, j1, j2)
+```
+
+---
+
+# 🧪 SMALL EXAMPLE (MENTAL)
+
+Grid:
+
+```
+1 2 3
+4 5 6
+7 8 9
+```
+
+Start:
+
+```
+Charlie → (0,0)
+Jack    → (0,2)
+```
+
+At row 0:
+
+* Collect = 1 + 3 = 4
+
+Now try all 9 moves to row 1:
+
+* Maybe (1,0) & (1,2)
+* Maybe (1,1) & (1,1)
+* etc...
+
+👉 Pick best path recursively
+
+---
+
+# 🚀 FINAL UNDERSTANDING
+
+You are doing:
+
+1. Collect current chocolates
+2. Try all next moves
+3. Take maximum
+
+---
+
+# ❗ WHY YOU FEEL CONFUSED
+
+Because:
+
+* This is **not single path DP**
+* It’s **two people moving simultaneously**
+
+👉 That’s why:
+
+* State becomes 3D
+* Choices become 9
+
+---
+
+# ✅ If you understood THIS, you are done
+
+Now code is just translation of this thinking.
+
+---
+
+What is ONE subproblem here?
+
+👉 Subproblem is:
+
+“From this position, what is the maximum chocolates I can collect till the end?”
+
+So we define:
+
+f(i, j1, j2)
+🎯 Step 2: Start from the beginning
+
+Initial call:
+
+f(0, 0, n-1)
+
+👉 Means:
+
+Row = 0
+Charlie at left
+Jack at right
+🔥 Step 3: What does this function DO?
+
+At (i, j1, j2):
+
+1️⃣ First → take chocolates NOW
+2️⃣ Then → ask:
+
+“If I go to next row, what is the best I can do?”
+
+That is the subproblem:
+
+f(i+1, new_j1, new_j2)
+🧠 Step 4: HOW recursion expands (this is the main thing you’re missing)
+
+Let’s take a small grid (3x3):
+
+1 2 3
+4 5 6
+7 8 9
+
+Start:
+
+f(0, 0, 2)
+🔽 Level 1 (Row 0)
+
+Charlie at 0, Jack at 2
+Collect:
+
+1 + 3 = 4
+
+Now we don’t know future.
+
+So we try all possibilities:
+
+🔽 Level 2 (Row 1 calls)
+
+From (0,0,2) → we call:
+
+f(1, j1+d1, j2+d2)
+
+Some calls:
+
+f(1,0,1)
+f(1,0,2)
+f(1,1,1)
+f(1,1,2)
+...
+(total 9 calls)
+🔽 Level 3 (Row 2 → base case)
+
+Each of those calls again makes 9 calls until:
+
+f(2, x, y)
+
+👉 This is LAST ROW
+
+So it returns directly:
+
+If same → one value
+Else → sum
+
+Example:
+
+f(2,1,1) → 8
+f(2,0,2) → 7+9 = 16
+🔁 Step 5: HOW ANSWERS COME BACK
+
+Now recursion starts returning upward
+
+Example path:
+f(2,0,2) → returns 16
+
+Now parent:
+
+f(1,0,1)
+Current chocolates = 4 + 5 = 9
+Add best child (say 16)
+
+👉 total = 25
+
+🔁 Step 6: MAX of all choices
+
+At (1,0,1):
+
+It tries all 9 children
+Picks MAX
+🔁 Step 7: Back to root
+
+Finally:
+
+f(0,0,2)
+It checks all 9 paths
+Picks maximum
+🧠 THIS IS THE KEY IDEA
+
+👉 You are not solving everything directly
+
+You are doing:
+
+At each step:
+    current chocolates
+    +
+    best result from next step
+💥 In ONE LINE
+f(i,j1,j2) = current_value + max(f(i+1, all possible moves))
+🔥 VISUAL THINKING
+
+Think like a tree:
+
+f(0,0,2)
+   ↓↓↓↓↓↓↓↓↓ (9 branches)
+f(1,?,?)
+   ↓↓↓↓↓↓↓↓↓
+f(2,?,?)  ← base (returns values)
+
+Then values go UP and combine.
+
+🧠 Why this is “subproblem solving”
+
+Each call:
+
+f(i,j1,j2)
+
+solves:
+
+👉 “Best answer from THIS position to end”
+
+And parent uses it.
+
+🎯 FINAL CLARITY
+
+👉 Recursion is doing:
+
+Go to last row
+Start solving from bottom
+Combine results while coming up
+
+You’re comparing:
+
+🟢 Path problems (like min path sum)
+🔴 This Samurai problem
+
+And asking:
+
+Why do we “think from bottom” there, but “from top” here?
+
+🔥 The REAL Answer (Core Concept)
+
+👉 The direction depends on how you DEFINE your subproblem
+
+Not on the problem itself.
+
+🧠 Let’s Compare Clearly
+🟢 1. Path Problem (Top-left → Bottom-right)
+
+You usually define:
+
+f(i, j) = minimum cost to reach (i,j)
+
+👉 That means:
+
+You are thinking backward
+From destination → source
+
+So naturally:
+
+f(i,j) depends on f(i-1,j), f(i,j-1)
+
+👉 That’s why it feels like:
+➡️ bottom → top solving
+
+🔴 2. Samurai Problem
+
+Here we define:
+
+f(i, j1, j2) = max chocolates from row i to end
+
+👉 That means:
+
+You are thinking forward
+From current → destination
+
+So:
+
+f(i,j1,j2) depends on f(i+1,...)
+
+👉 That’s why:
+➡️ top → bottom splitting
+
+💥 KEY DIFFERENCE
+Problem	Subproblem Meaning	Direction
+Path problem	“cost to reach here”	backward
+Samurai	“cost from here to end”	forward
+🧠 SUPER IMPORTANT INSIGHT
+
+👉 Both are VALID
+👉 You can even solve path problem in forward way!
+
+🔥 Example (Same Path Problem — 2 Ways)
+✅ Backward way (common)
+f(i,j) = cost to reach (i,j)
+✅ Forward way (also possible)
+f(i,j) = min cost from (i,j) to destination
+
+👉 Then it becomes:
+
+f(i,j) = grid[i][j] + min(f(i+1,j), f(i,j+1))
+
+👉 Now this also becomes top → bottom like Samurai
+
+🎯 So WHY Samurai is done forward?
+
+Because:
+
+👉 Movement is only downward
+
+👉 And there are two people
+
+👉 It becomes natural to ask:
+
+“From this row, what is best I can do going forward?”
+
+🧠 Simple Analogy
+Path problem:
+
+“How did I reach here?”
+
+Samurai problem:
+
+“From here, what should I do next?”
+
+🔥 FINAL CLARITY
+
+👉 It’s NOT about:
+
+top vs bottom
+
+👉 It’s about:
+
+how you define the function
+🚀 One-line takeaway
+Backward DP → depends on previous states
+Forward DP  → depends on next states
+✅ Your confusion resolved
+
+✔️ Path problem → defined backward
+✔️ Samurai → defined forward
+
+👉 Both are correct
+👉 Choice depends on convenience
+
+Perfect — now you’re asking the **exact core reason**. Let’s answer it **precisely and deeply**, no confusion.
+
+---
+
+# 🎯 Your Question (Rewritten Clearly)
+
+> Why in Samurai problem recursion is defined **top → bottom (future)**
+> instead of **bottom → top (past)** like path problems?
+
+---
+
+# 🔥 FINAL CORE ANSWER
+
+👉 Because:
+
+> In this problem, **future transitions are simple and fixed**,
+> but **past transitions are complex and ambiguous**
+
+---
+
+# 🧠 Let’s prove this properly
+
+---
+
+# 🔴 If we try BOTTOM → TOP (your doubt)
+
+Let’s define:
+
+```cpp
+f(i, j1, j2) = max chocolates to reach (i, j1, j2)
+```
+
+Now ask:
+
+👉 How did we reach `(i, j1, j2)`?
+
+---
+
+## ❗ Problem here
+
+To reach `(i, j1, j2)`, both persons must come from:
+
+```cpp
+(i-1, j1-1), (i-1, j1), (i-1, j1+1)
+(i-1, j2-1), (i-1, j2), (i-1, j2+1)
+```
+
+👉 Total:
+
+```cpp
+3 × 3 = 9 previous states
+```
+
+---
+
+### 🚨 But here is the REAL issue
+
+👉 You don’t know:
+
+* Which previous combination is valid optimal path
+* Whether both persons came in **correct synchronized way**
+
+👉 The “history” is messy
+
+---
+
+# 🟢 Now TOP → BOTTOM (what we use)
+
+Define:
+
+```cpp
+f(i, j1, j2) = max chocolates from here to end
+```
+
+Now ask:
+
+👉 From `(i, j1, j2)`, where can I go?
+
+---
+
+## ✅ This is EASY
+
+Moves are FIXED:
+
+```cpp
+(j1 + d1, j2 + d2), where d1,d2 ∈ {-1,0,1}
+```
+
+👉 Always exactly 9 possibilities
+👉 No ambiguity
+👉 No history needed
+
+---
+
+# 💥 THE REAL DIFFERENCE
+
+| Direction    | Problem                          |
+| ------------ | -------------------------------- |
+| Bottom → Top | “How did I come here?” ❌ Complex |
+| Top → Bottom | “Where can I go next?” ✅ Simple  |
+
+---
+
+# 🧠 WHY PATH PROBLEM IS DIFFERENT
+
+### 🟢 Path Problem (1 person)
+
+```cpp
+f(i,j) depends on f(i-1,j), f(i,j-1)
+```
+
+👉 Only **2 previous states**
+👉 Very clean
+👉 No confusion
+
+---
+
+### 🔴 Samurai Problem (2 persons)
+
+```cpp
+f(i,j1,j2) depends on 9 states
+```
+
+👉 From past:
+
+* Too many combinations
+* Hard to track
+
+👉 From future:
+
+* Fixed transitions
+* Easy to enumerate
+
+---
+
+# 🔥 FINAL ONE-LINE REASON
+
+```cpp
+We choose direction where transitions are easier to define.
+```
+
+---
+
+# 🎯 SUPER CLEAR INTUITION
+
+👉 Think like this:
+
+### Backward thinking:
+
+> “How did both people come here?”
+
+❌ Too many combinations
+❌ Hard to manage
+
+---
+
+### Forward thinking:
+
+> “From here, where can both go?”
+
+✅ Simple
+✅ Fixed 9 moves
+✅ No confusion
+
+---
+
+# 🧠 FINAL CONCLUSION
+
+👉 We use **top → bottom recursion** because:
+
+1. Future moves are **fixed and simple**
+2. Past states are **complex and ambiguous**
+3. Two-person movement makes backward reasoning messy
+
+---
+
+# 🚀 If you remember ONE thing
+
+```cpp
+Choose DP direction where transitions are easiest to express
+```
+
+---
+
+If you want next:
+👉 I can show a **small backward version attempt** so you see exactly why it becomes confusing (that will lock this concept forever)
+
+Excellent — this is the **exact line where real understanding happens**. Let’s unpack it very clearly.
+
+---
+
+# 🔴 What does “history is messy” mean?
+
+It means:
+
+> When you try to go **bottom → top**, you must figure out
+> **how both people came to the current position**, and that is complicated.
+
+---
+
+# 🧠 Let’s take a simple example
+
+Suppose you are at:
+
+```cpp
+(i = 2, j1 = 1, j2 = 2)
+```
+
+👉 Meaning:
+
+* Charlie is at column 1
+* Jack is at column 2
+
+Now you ask:
+
+> ❓ “From which previous positions did they come?”
+
+---
+
+# 🔥 Possible previous states
+
+From row `i-1 = 1`, they could have come from:
+
+### Charlie (j1 = 1):
+
+* 0, 1, 2
+
+### Jack (j2 = 2):
+
+* 1, 2, 3
+
+👉 So total combinations:
+
+```cpp
+(0,1), (0,2), (0,3)
+(1,1), (1,2), (1,3)
+(2,1), (2,2), (2,3)
+```
+
+👉 9 possibilities
+
+---
+
+# 🚨 Now the REAL problem
+
+Let’s say you pick one:
+
+```cpp
+(i-1, 0, 3)
+```
+
+👉 Question:
+
+> Was this a **good path** to reach here?
+
+---
+
+## ❗ Problem 1: You don’t know its value yet
+
+* Maybe `(1,0,3)` was a bad path
+* Maybe `(1,1,2)` was better
+
+👉 You must compare ALL 9
+
+---
+
+## ❗ Problem 2: Synchronization issue
+
+Both people must move **together correctly**
+
+Example:
+
+* Charlie moved from 0 → 1 ✅
+* Jack moved from 3 → 2 ✅
+
+But:
+👉 Did both moves happen in a **valid path sequence**?
+
+You don’t know yet.
+
+---
+
+## ❗ Problem 3: Overlapping paths
+
+Suppose:
+
+* Earlier they collided (same cell)
+* Chocolates counted only once
+
+👉 That affects total
+
+👉 But from bottom:
+
+* You don’t know if collision happened earlier
+
+---
+
+# 💥 THIS IS “HISTORY IS MESSY”
+
+👉 To evaluate current state, you need:
+
+* Full past path
+* All previous decisions
+* Collision history
+
+❌ Too complicated
+
+---
+
+# 🟢 Now compare with TOP → BOTTOM
+
+At:
+
+```cpp
+(i, j1, j2)
+```
+
+You ask:
+
+> “Where can I go next?”
+
+---
+
+## ✅ This is EASY
+
+You KNOW:
+
+```cpp
+(j1 + d1, j2 + d2)
+```
+
+👉 Always valid moves
+👉 No history needed
+👉 No confusion
+
+---
+
+# 🧠 Key Difference
+
+| Backward (Bottom → Top)   | Forward (Top → Bottom) |
+| ------------------------- | ---------------------- |
+| Need past path info ❌     | No past needed ✅       |
+| Many possible histories ❌ | Fixed next moves ✅     |
+| Hard to validate ❌        | Easy to compute ✅      |
+
+---
+
+# 🎯 SUPER SIMPLE ANALOGY
+
+### Backward thinking:
+
+> “How did both players reach here?”
+
+👉 Like reconstructing a match replay
+❌ Hard
+
+---
+
+### Forward thinking:
+
+> “From here, where can both go?”
+
+👉 Like planning next move
+✅ Easy
+
+---
+
+# 🔥 Final One-Line Meaning
+
+```cpp
+“History is messy” = Too many possible past paths to track and verify
+```
+
+---
+
+# ✅ Final clarity
+
+👉 That’s why we define:
+
+```cpp
+f(i, j1, j2) = best from here to end
+```
+
+👉 NOT:
+
+```cpp
+best to reach here
+```
+
+---
+
+If you want next:
+
+
+1. Multiple previous positions (9 combinations)
+
+👉 In bottom → top approach:
+
+At state (i, j1, j2), you must check:
+
+(i-1, j1-1 to j1+1) × (i-1, j2-1 to j2+1)
+
+👉 That gives 9 previous combinations
+
+❗ Why is this a problem?
+
+Because:
+
+You don’t know which of these 9 actually gives the maximum chocolates
+You must evaluate all of them
+But each of them again depends on earlier states
+
+👉 So dependency becomes very large and complex
+
+🔴 2. You don’t know which previous path is optimal
+
+👉 Suppose two possible previous states:
+
+(i-1, 0, 2) → gives 20 chocolates
+(i-1, 1, 1) → gives 25 chocolates
+
+👉 To decide current state:
+
+You must already know which one is better
+❗ Why is this hard?
+
+Because:
+
+These values depend on their own previous paths
+So you are forced to solve many paths before deciding
+
+👉 It becomes a chain of dependencies from past
+
+🔴 3. Synchronization of two players
+
+👉 Both players move at the same time
+
+So from (i-1) to (i):
+
+Charlie must move correctly
+Jack must move correctly
+❗ Problem here:
+
+👉 You must ensure:
+
+Both moves are valid
+Both belong to the same path progression
+
+👉 But when looking backward:
+
+You don’t know if they came from a consistent path or not
+🔴 4. Collision history (very important)
+
+👉 Rule:
+If both land on same cell → count once
+
+❗ Problem in backward approach
+
+At (i, j1, j2):
+
+You don’t know if earlier they:
+Collided
+Or stayed separate
+
+👉 That affects total chocolates
+
+But:
+❌ Backward DP doesn’t track this history explicitly
+
+💥 So overall problem
+
+👉 To evaluate one state (i, j1, j2) in backward way:
+
+You need:
+
+All possible previous paths
+Their correctness
+Their chocolate values
+Their collision history
+
+👉 That is what we mean by:
+
+“History is messy”
+🟢 Now WHY forward (top → bottom) is easy
+
+At (i, j1, j2):
+
+👉 You only ask:
+
+“Where can I go next?”
+
+✅ Advantages:
+Moves are fixed → always 9
+No past dependency
+No need to track history
+Collision handled instantly (same row)
+🧠 Key simplification
+
+👉 Instead of:
+
+“How did I reach here?”
+
+👉 We ask:
+
+“What is the best I can do from here?”
+🎯 Final Clear Explanation
+
+👉 In the Samurai problem, solving from bottom to top becomes difficult because each state depends on many possible previous states, and we cannot easily determine which of those paths was optimal, valid, or correctly synchronized for both players.
+
+👉 Additionally, we cannot track important past information like collisions easily.
+
+👉 Therefore, defining the problem in a forward direction simplifies everything, because future transitions are fixed, clear, and do not require knowledge of past paths.
