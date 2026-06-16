@@ -1,0 +1,69 @@
+this is a leetcode problem-target sum
+recurion approach:
+class Solution {
+public:
+    int findTargetsum(vector<int>&nums,int target,int index,int a,int n){
+        if(index==n){
+            if(target==0){
+                return 1;
+            }
+            else{
+                return 0;
+            }
+        }
+        int c1=0;
+        int c2=0;
+        if(a==1){
+            c1=findTargetsum(nums,target-(nums[index]),index+1,1,n);
+            c2=findTargetsum(nums,target-(nums[index]),index+1,0,n);
+        }
+        else{
+            c1=findTargetsum(nums,target+(nums[index]),index+1,1,n);
+            c2=findTargetsum(nums,target+(nums[index]),index+1,0,n);
+        }
+        return c1+c2;
+    }
+    int findTargetSumWays(vector<int>& nums, int target) {
+        int n=nums.size();
+        int x=findTargetsum(nums,target,0,1,n);
+        int y=findTargetsum(nums,target,0,0,n);
+        return (x+y)/2;
+    }
+};
+
+#include <bits/stdc++.h>
+using namespace std;
+
+int countValidExpressionsRecursive(int index, int target, vector<int>& arr) {
+    
+    // Base Case: If all elements are processed
+    if (index == -1) {
+        if (target == 0) {
+            return 1;  // Found a valid expression
+        }
+        return 0;      // Not a valid expression
+    }
+
+    // Include current element with '+' sign
+    int includeAsPlus = countValidExpressionsRecursive(index - 1, target - arr[index], arr);
+
+    // Include current element with '-' sign
+    int includeAsMinus = countValidExpressionsRecursive(index - 1, target + arr[index], arr);
+
+    // Return total ways
+    return includeAsPlus + includeAsMinus;
+}
+
+int main() {
+    vector<int> arr = {1, 1, 1, 1};
+    int target = 0;
+
+    int n = arr.size();
+
+    int result = countValidExpressionsRecursive(n - 1, target, arr);
+
+    cout << result << endl;
+
+    return 0;
+}
+memoization:

@@ -1,0 +1,29 @@
+class Solution {
+public:
+    string removeOuterParentheses(string s) {
+        int n=s.size();
+        string s1="";
+        int st=0;
+        for(int i=0;i<n;i++){
+            if(st==0){
+                st++;
+            }
+            else{
+                if(s[i]=='('){
+                    s1.push_back('(');
+                    st++;
+                }
+                else{
+                    if(st==1){
+                        st--;
+                    }
+                    else{
+                        s1.push_back(')');
+                        st--;
+                    }
+                }
+            }
+        }
+        return s1;
+    }
+};

@@ -1,0 +1,274 @@
+this is a leetcode problem
+recursion code:
+class Solution {
+public:
+    int change(int amount, vector<int>& coins) {
+        int n = coins.size();
+
+        vector<vector<long long>> dp(n, vector<long long>(amount + 1, 0));
+
+        // Base case
+        for(int i = 0; i < n; i++){
+            dp[i][0] = 1;
+        }
+
+        for(int j = 0; j <= amount; j++){
+            if(j % coins[0] == 0){
+                dp[0][j] = 1;
+            }
+        }
+        int p=(1e9+7)/2;
+        for(int i = 1; i < n; i++){
+            for(int j = 0; j <= amount; j++){
+
+                long long notTake = dp[i-1][j];
+
+                long long take = 0;
+                if(j >= coins[i]){
+                    take = dp[i][j - coins[i]];
+                }
+                if(notTake>p && take>p){
+                    dp[i][j]=p+1;
+                }
+                else{
+                    dp[i][j]=take+notTake;
+                }
+            }
+        }
+
+        return dp[n-1][amount]; // final still fits in int (LeetCode guarantees)
+    }
+};
+memoization:
+class Solution {
+public:
+    int change1(int amount,vector<int>& coins,int index,int n,vector<vector<int>> &dp){
+        if(index==n){
+            if(amount==0){
+                return 1;
+            }
+            else{
+                return 0;
+            }
+        }
+        if(dp[index][amount]!=-1){
+            return dp[index][amount];
+        }
+        int take=0;
+        int nottake=change1(amount,coins,index+1,n,dp);
+        if(coins[index]<=amount){
+            take=change1(amount-coins[index],coins,index,n,dp);
+        }
+        dp[index][amount]=take+nottake;
+        return take+nottake;
+    }
+    int change(int amount, vector<int>& coins) {
+        int n=coins.size();
+        vector<vector<int>> dp(n,vector<int>(amount+1,-1));
+        return change1(amount,coins,0,n,dp);
+    }
+};
+tabulation:
+class Solution {
+public:
+    int change(int amount, vector<int>& coins) {
+         int n=coins.size();
+        vector<vector<int>> dp(n,vector<int>(amount+1,0));
+       
+        for(int i=0;i<n;i++){
+            dp[i][0]=1;
+        }
+        for(int i=1;i<=amount;i++){
+            if(i%coins[0]==0){
+                dp[0][i]=1;
+            }
+            else{
+                dp[0][i]=0;
+            }
+        }
+        for(int i=1;i<n;i++){
+            for(int j=1;j<=amount;j++){
+                int p=dp[i-1][j];
+                int m=0;
+                if(j>=coins[i]){
+                    m=dp[i][j-coins[i]];
+                }
+                dp[i][j]=p+m;
+            }
+        }
+        return dp[n-1][amount];
+    }
+};
+
+this is giving run time error. In this approach we are trying to fill the entire table some values 
+can be greater than INT_MAX or even exceed max value in the long long.
+class Solution {
+public:
+    int change(int amount, vector<int>& coins) {
+        int n = coins.size();
+
+        vector<vector<long long>> dp(n, vector<long long>(amount + 1, 0));
+
+        // Base case
+        for(int i = 0; i < n; i++){
+            dp[i][0] = 1;
+        }
+
+        for(int j = 0; j <= amount; j++){
+            if(j % coins[0] == 0){
+                dp[0][j] = 1;
+            }
+        }
+        int p=(1e9+7)/2;
+        for(int i = 1; i < n; i++){
+            for(int j = 0; j <= amount; j++){
+
+                long long notTake = dp[i-1][j];
+
+                long long take = 0;
+                if(j >= coins[i]){
+                    take = dp[i][j - coins[i]];
+                }
+                if(notTake>p && take>p){
+                    dp[i][j]=p+1;
+                }
+                else{
+                    dp[i][j]=take+notTake;
+                }
+            }
+        }
+
+        return dp[n-1][amount]; // final still fits in int (LeetCode guarantees)
+    }
+};
+
+Your Core Doubt
+
+Why does tabulation overflow, but memoization does NOT, even though both compute same thing?
+
+✅ Short Answer
+
+👉 Tabulation computes ALL states → including very large unnecessary ones
+👉 Memoization computes ONLY required states → avoids huge values
+
+🔥 Deep Explanation
+🟢 1. Tabulation (Why it OVERFLOWS)
+🔸 What tabulation does
+for(i = 0 → n)
+  for(j = 0 → amount)
+
+👉 It fills entire DP table
+
+🔸 Problem
+
+It computes values like:
+
+dp[i][j] where j is large but irrelevant to final answer
+
+Some of these intermediate states:
+
+Grow extremely large
+Even exceed long long
+🔴 Example intuition
+
+Imagine:
+
+coins = [1,2,3,4,5,...]
+amount = 4681
+
+👉 Ways to make smaller j values (like 2000, 3000, etc.)
+can become astronomically large
+
+BUT:
+👉 They are NOT needed for final answer
+
+Still:
+👉 Tabulation computes them → overflow 💥
+
+🟢 2. Memoization (Why it DOESN’T overflow)
+🔸 What memoization does
+change1(amount, coins, 0)
+
+👉 It only explores:
+
+Paths that lead toward target
+States that are actually reachable
+🔸 Key Difference
+
+👉 Memoization = on-demand computation
+
+It does NOT compute:
+
+dp[i][j] for all j
+
+Only computes:
+
+dp[i][j] that recursion reaches
+🔥 Result
+
+👉 Fewer states computed
+👉 Avoids huge intermediate values
+👉 No overflow
+
+⚠️ IMPORTANT INSIGHT
+
+Even though:
+
+Memoization DP table size = Tabulation DP table size
+
+👉 Actual number of computed states is:
+
+Approach	States Computed
+Tabulation	ALL (n × amount) ❌
+Memoization	ONLY reachable ones ✅
+🔴 Your Hack (p = (1e9+7)/2)
+if(notTake > p && take > p){
+    dp[i][j] = p+1;
+}
+
+👉 This is NOT correct ❌
+
+Why?
+You're artificially capping values
+This changes actual answer
+Breaks correctness
+✅ Correct Ways to Fix
+✔️ Option 1 (BEST)
+
+👉 Use 1D DP
+
+vector<int> dp(amount+1,0);
+dp[0]=1;
+
+for(auto coin: coins){
+    for(int j=coin;j<=amount;j++){
+        dp[j]+=dp[j-coin];
+    }
+}
+✔️ Option 2
+
+👉 Use memoization only
+
+❌ Option 3 (Wrong)
+Using caps like p
+Using modulo (problem does NOT ask)
+🧠 Final Mental Model
+Tabulation
+
+👉 "Fill everything"
+➡️ Can create unnecessary huge numbers
+
+Memoization
+
+👉 "Compute only what is needed"
+➡️ Naturally avoids explosion
+
+🔥 Interview-Level Answer
+
+If asked:
+
+Why memoization works but tabulation overflows?
+
+Say:
+
+“Tabulation computes all DP states including unnecessary large intermediate values, which can overflow. Memoization computes only reachable states from recursion, avoiding such large computations.”
