@@ -1,0 +1,97 @@
+Problem Statement
+You own a carpentry shop and have a wooden plank of length n units. Customers pay different prices for planks of specific lengths.
+
+The price of a plank of length i is given in the array arr[] of length n + 1, where arr[i] denotes the price for a plank of length i. 
+
+Note that arr[0] is always 0, indicating that a plank of length 0 has no value.
+
+Your goal is to maximize your profit by cutting the plank into smaller pieces and selling them.
+
+Example 1:
+
+Input:
+
+12
+n = 8arr = [0, 2, 6, 9, 10, 11, 18, 18, 21]
+Output:
+
+1
+24
+Explanation:
+
+The maximum obtainable value is 24, achieved by cutting the plank into two pieces of lengths 2 and 6, which fetch profits of 6 and 18, respectively (6 + 18 = 24).
+
+Example 2:
+
+Input:
+
+12
+n = 8arr = [0, 4, 5, 8, 9, 10, 17, 17, 24]
+Output:
+
+1
+32
+Explanation:
+
+The maximum profit is 32, achieved by cutting the plank into 8 pieces of length 1 each, as the price of a 1-unit plank is 4. Hence, the total profit is 8 * 4 = 32.
+Constraints:
+
+1 <= n <= 10^3
+
+0 <= arr[i] <= 10^3
+
+recursion:
+#include <bits/stdc++.h>
+using namespace std;
+
+class solution {
+public:
+    int woodcut(vector<int> &arr,int length,int n,int index){
+        if(length==0){
+            return 0;
+        }
+        if(index==n){
+            return 0;
+        }
+        int l=woodcut(arr,length,n,index+1);
+        int m=0;
+        if(length>=index){
+            m=arr[index]+woodcut(arr,length-index,n,index);
+        }
+        return max(l,m);
+    }
+    int woodCutting(vector<int> &arr) {
+        int n=arr.size();
+        return woodcut(arr,n-1,n,1);
+    }
+};
+memoization:
+#include <bits/stdc++.h>
+using namespace std;
+
+class solution {
+public:
+    int woodcut(vector<int> &arr,int length,int n,int index,vector<vector<int>> &dp){
+        if(length==0){
+            return 0;
+        }
+        if(index==n){
+            return 0;
+        }
+        if(dp[index][length]!=0){
+            return dp[index][length];
+        }
+        int l=woodcut(arr,length,n,index+1,dp);
+        int m=0;
+        if(length>=index){
+            m=arr[index]+woodcut(arr,length-index,n,index,dp);
+        }
+        dp[index][length]= max(l,m);
+        return dp[index][length];
+    }
+    int woodCutting(vector<int> &arr) {
+        int n=arr.size();
+        vector<vector<int>> dp(n,vector<int>(n,0));
+        return woodcut(arr,n-1,n,1,dp);
+    }
+};
