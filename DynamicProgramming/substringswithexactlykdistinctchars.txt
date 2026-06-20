@@ -1,0 +1,28 @@
+optimal solution :
+#include <bits/stdc++.h>
+using namespace std;
+
+class solution {
+public:
+    long long atmostksubstrings(string s,int k){
+        unordered_map<char,int> hm;
+        long long int ans=0;
+        int n=s.size();
+        int left=0;
+        for(int right=0;right<n;right++){
+            hm[s[right]]++;
+            while(hm.size()>k){
+                hm[s[left]]--;
+                if(hm[s[left]]==0){
+                    hm.erase(s[left]);
+                }
+                left++;
+            }
+            ans=ans+(right-left+1);
+        }
+        return ans;
+    }
+    long long substringCount(string s, int k) {
+       return atmostksubstrings(s,k)-atmostksubstrings(s,k-1);
+    }
+};
