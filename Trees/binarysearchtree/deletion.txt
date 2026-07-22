@@ -1,0 +1,43 @@
+class Solution {
+public:
+    TreeNode* deleteNode(TreeNode* root, int key) {
+        if(root==nullptr){
+            return nullptr;
+        }
+        if(root->val==key){
+            if(root->left==nullptr && root->right==nullptr){
+                return nullptr;
+            }
+            else if(root->right!=nullptr && root->left==nullptr){
+                return root->right;
+            }
+            else if(root->right==nullptr && root->left!=nullptr){
+                return root->left;
+            }
+            else{
+                TreeNode* p=root;
+                TreeNode* lc=root->right;
+                while(lc->left!=nullptr){
+                    p=lc;
+                    lc=lc->left;
+                }
+                if(p==root){
+                    root->val=lc->val;
+                    root->right=lc->right;
+                }
+                else{
+                    root->val=lc->val;
+                    p->left=lc->right;
+                }
+                return root;
+            }
+        }
+        else if(root->val<key){
+            root->right=deleteNode(root->right,key);
+        }
+        else{
+            root->left=deleteNode(root->left,key);
+        }
+        return root;
+    }
+};

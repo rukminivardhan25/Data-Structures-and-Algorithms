@@ -1,0 +1,47 @@
+METHOD-1:
+class Solution {
+public:
+    bool isvalid(TreeNode* root,long long int mini,long long int maxi) {
+        if(root==nullptr){
+            return true;
+        }
+        if(root->val<=mini || root->val>=maxi){
+            return false;
+        }
+        if(isvalid(root->left,mini,root->val) && isvalid(root->right,root->val,maxi)){
+            return true;
+        }
+        return false;
+    }
+     bool isValidBST(TreeNode* root) {
+       long long int mini=LLONG_MIN;
+       long long int maxi=LLONG_MAX;
+        return isvalid(root,mini,maxi);
+    }
+};
+
+METHOD-2:
+class Solution {
+public:
+    long long int mini=LLONG_MIN;
+    bool ans=true;
+     bool isValidBST(TreeNode* root) {
+       if(root==nullptr){
+            return true;
+       }
+       bool x=isValidBST(root->left);
+       if(mini>=root->val){
+        ans=false;
+       }
+       mini=root->val;
+       bool y=isValidBST(root->right);
+       return ans;
+    }
+};
+method-1:
+we are setting range(min,max) in between which values of part of tree can exists 
+
+left [min,Max) right (min,max]
+
+method-2:
+inorder traversal -ascending order

@@ -1,0 +1,58 @@
+#include<bits/stdc++.h>
+using namespace std;
+
+/*class Node {
+  public:
+  int data;
+  Node* left;
+  Node* right;
+
+  Node(int data) : data(data), left(nullptr), right(nullptr) {}
+};*/
+
+class solution {
+public:
+void traversal(Node* root,int k, int &count,int &ans){
+    if(root==nullptr){
+        return;
+    }
+    traversal(root->left,k,count,ans);
+    count=count+1;
+    if(count==k){
+        ans=root->data;
+    }
+    traversal(root->right,k,count,ans);
+}
+    int kthSmallest(Node* root, int k) {
+        //Write your code here...
+        int count=0;
+        int ans=0;
+        traversal(root,k,count,ans);
+        return ans;
+        
+    }
+};
+
+sol-2:
+class Solution {
+public:
+    int counter=0;
+    int kthSmallest(TreeNode* root, int k) {
+        if(root==nullptr){
+            return -1;
+        }
+        int leftval=kthSmallest(root->left,k);
+        counter++;
+        if(leftval!=-1){
+            return leftval;
+        }
+        if(counter==k){
+            return root->val;
+        }
+        int rightval=kthSmallest(root->right,k);
+        if(rightval!=-1){
+            return rightval;
+        }
+        return -1;
+    }
+};
