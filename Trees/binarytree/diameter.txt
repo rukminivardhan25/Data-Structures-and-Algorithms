@@ -1,0 +1,18 @@
+class Solution {
+public:
+    int ans=0;
+    int diameter(TreeNode* root){
+        if(root==nullptr){
+            return -1;
+        }
+        int x=diameter(root->left);
+        int y=diameter(root->right);
+        ans=max(ans,x+y+2);
+        return max(x,y)+1;
+
+    }
+    int diameterOfBinaryTree(TreeNode* root) {
+        int x=diameter(root);
+        return ans;
+    }
+};
