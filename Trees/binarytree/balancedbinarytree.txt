@@ -1,0 +1,19 @@
+class Solution {
+public:
+    int ans=true;
+    int isbalanced(TreeNode* root){
+        if(root==nullptr){
+            return -1;
+        }
+        int x=isbalanced(root->left);
+        int y=isbalanced(root->right);
+        if(abs(x-y)>1){
+            ans=false;
+        }
+        return max(x,y)+1;
+    }
+    bool isBalanced(TreeNode* root) {
+        int p=isbalanced(root);
+        return ans;
+    }
+};
