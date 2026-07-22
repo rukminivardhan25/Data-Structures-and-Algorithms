@@ -1,0 +1,3 @@
+trick1:
+In these problems, for a particular problem check whether we can able to bring the 
+solution from left and right sub trees
