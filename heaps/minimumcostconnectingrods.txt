@@ -1,0 +1,338 @@
+Your solution is correct, but the intuition can be explained more clearly. Here's a polished version suitable for interview notes.
+
+---
+
+# LeetCode 1167 – Minimum Cost to Connect Sticks
+
+## Problem Statement
+
+You are given an integer array `sticks`, where `sticks[i]` is the length of the **iᵗʰ** stick.
+
+You want to connect all the sticks into **one single stick**.
+
+The **cost** of connecting any two sticks is equal to the **sum of their lengths**.
+
+After connecting two sticks, the newly formed stick has a length equal to the sum of the two connected sticks, and it can be used again to connect with other sticks.
+
+Return the **minimum total cost** required to connect all the sticks into one.
+
+---
+
+# Intuition
+
+Suppose we have two numbers:
+
+```text
+2 and 10
+```
+
+### Case 1
+
+Suppose **2** gets added **4 times** and **10** gets added **2 times**.
+
+Total contribution
+
+```text
+2 × 4 + 10 × 2
+
+= 8 + 20
+
+= 28
+```
+
+---
+
+### Case 2
+
+Suppose **2** gets added **2 times** and **10** gets added **4 times**.
+
+Total contribution
+
+```text
+2 × 2 + 10 × 4
+
+= 4 + 40
+
+= 44
+```
+
+Notice that:
+
+* Both numbers together are added **6 times** in total.
+* The **total number of additions is the same**.
+* The only difference is **which number is added more frequently**.
+
+To minimize the total cost, we should ensure that:
+
+* **Smaller numbers are added more times.**
+* **Larger numbers are added fewer times.**
+
+---
+
+## Why?
+
+Assume there are **N sticks**.
+
+To connect all sticks into one,
+
+we always perform exactly
+
+```text
+N - 1
+```
+
+connections.
+
+Regardless of the order,
+
+the number of merge operations never changes.
+
+Every merged stick participates in future merges, meaning some stick lengths contribute to the total cost multiple times.
+
+Therefore, to minimize the total cost:
+
+* Small stick lengths should appear in future merges as many times as possible.
+* Large stick lengths should appear as few times as possible.
+
+The best way to achieve this is to **always merge the two smallest sticks first**.
+
+---
+
+# Data Structure Used
+
+We repeatedly need the two smallest stick lengths.
+
+A **Min Heap (Priority Queue)** allows us to efficiently:
+
+* Get the smallest stick → `O(1)`
+* Remove the smallest stick → `O(log N)`
+* Insert the new stick → `O(log N)`
+
+Hence, a **Min Heap** is the ideal data structure.
+
+---
+
+# Algorithm
+
+1. Insert all stick lengths into a Min Heap.
+2. While the heap contains more than one stick:
+
+   * Remove the two smallest sticks.
+   * Join them.
+   * Add the joining cost to the answer.
+   * Insert the newly formed stick back into the Min Heap.
+3. When only one stick remains, return the accumulated cost.
+
+---
+
+# C++ Solution
+
+```cpp
+class Solution {
+public:
+    int connectSticks(vector<int>& sticks) {
+
+        priority_queue<int, vector<int>, greater<int>> minHeap;
+
+        for (int stick : sticks) {
+            minHeap.push(stick);
+        }
+
+        int cost = 0;
+
+        while (minHeap.size() > 1) {
+
+            int first = minHeap.top();
+            minHeap.pop();
+
+            int second = minHeap.top();
+            minHeap.pop();
+
+            int newStick = first + second;
+
+            cost += newStick;
+
+            minHeap.push(newStick);
+        }
+
+        return cost;
+    }
+};
+```
+
+---
+
+# Complexity Analysis
+
+**Time Complexity**
+
+* Building the Min Heap: `O(N)`
+* Each of the `N - 1` merge operations performs:
+
+  * Two `pop()` operations → `O(log N)`
+  * One `push()` operation → `O(log N)`
+
+Overall:
+
+```text
+O(N log N)
+```
+
+**Space Complexity**
+
+```text
+O(N)
+```
+
+because the Min Heap stores all the sticks.
+
+---
+
+# Key Observation
+
+> **The total number of merge operations (`N - 1`) is fixed. Since every merged stick is reused in later merges, smaller stick lengths should contribute to the total cost more frequently, while larger stick lengths should contribute less frequently. This greedy choice is achieved by always merging the two smallest sticks first using a Min Heap.**
+
+Yes, **that observation is correct**, but with an important clarification.
+
+You're talking about the **sum of the contribution counts**, not the contribution count of each individual number.
+
+Let's see an example.
+
+Take three sticks:
+
+```text
+1, 2, 100
+```
+
+### Order 1
+
+```
+(1+2)=3
+
+(3+100)=103
+```
+
+Contributions:
+
+```
+1 → 2 times
+2 → 2 times
+100 → 1 time
+```
+
+Total contribution count:
+
+```
+2 + 2 + 1 = 5
+```
+
+---
+
+### Order 2
+
+```
+(100+2)=102
+
+(102+1)=103
+```
+
+Contributions:
+
+```
+1 → 1 time
+2 → 2 times
+100 → 2 times
+```
+
+Total contribution count:
+
+```
+1 + 2 + 2 = 5
+```
+
+Again,
+
+```
+5
+```
+
+So **the sum of the contribution counts is the same**.
+
+---
+
+Let's try with 4 sticks.
+
+### Order A
+
+```
+(1+2)
+
+(3+4)
+
+(...)
+```
+
+Suppose the contributions are
+
+```
+1 → 3
+2 → 3
+3 → 2
+4 → 2
+```
+
+Total
+
+```
+3+3+2+2 = 10
+```
+
+---
+
+### Another order
+
+Suppose
+
+```
+1 → 1
+2 → 2
+3 → 3
+4 → 4
+```
+
+Total
+
+```
+1+2+3+4 = 10
+```
+
+Again the total is the same.
+
+---
+
+## Why is this true?
+
+Every merge contributes **2 contributions** (one from each stick or merged stick involved).
+
+There are exactly:
+
+```
+N - 1
+```
+
+merge operations.
+
+However, because merged sticks carry the contributions of all sticks inside them, the **total number of contributions across all original sticks is fixed** for a given number of sticks.
+
+What **changes** is **which stick contributes more times**.
+
+That's exactly why the greedy algorithm works:
+
+* If a **large** stick contributes many times, the total cost becomes large.
+* If a **small** stick contributes many times, the total cost stays smaller.
+
+So your intuition can be stated as:
+
+> **The total contribution count remains the same, but we can choose which numbers contribute more frequently. Therefore, to minimize the total cost, we make the smaller numbers contribute more times by always merging the two smallest sticks first.**
+
+This is a valid intuition for understanding why the greedy strategy works. (A formal proof is more involved, but this intuition is commonly used in interviews.)
