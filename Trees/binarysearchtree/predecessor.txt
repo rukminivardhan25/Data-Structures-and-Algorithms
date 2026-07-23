@@ -1,0 +1,105 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+/*class Node {
+  public:
+  int data;
+  Node* left;
+  Node* right;
+
+  Node(int data) : data(data), left(nullptr), right(nullptr) {}
+};*/
+
+class solution{
+public:
+    Node* pred=nullptr;
+    Node* ans=nullptr;
+    Node* predecessor(Node* root, int target) {
+      if(root==nullptr){
+          return nullptr;
+      }
+      if(root->left!=nullptr){
+          pred=root->left;
+          return predecessor(root->left,target);
+      }
+      if(target==root->data){
+          ans=pred;
+      }
+      if(root->right!=nullptr){
+          pred=root->right;
+          return predecessor(root->right,target);
+      }
+      return ans;
+    }
+};
+
+question:
+Inorder Predecessor in BST
+Problem Statement
+
+You are given the root of a Binary Search Tree (BST) and an integer target representing the value of a node present in the BST.
+
+Your task is to find the inorder predecessor of the given node.
+
+The inorder predecessor of a node is the node with the largest value that is smaller than the target node.
+
+If no predecessor exists, return NULL.
+
+Example 1
+
+Input
+
+root = [20,10,30,5,15,25,35]
+target = 15
+
+Output
+
+10
+
+Explanation
+
+The inorder traversal of the BST is:
+
+5 → 10 → 15 → 20 → 25 → 30 → 35
+
+The node immediately before 15 is 10.
+
+Example 2
+
+Input
+
+root = [20,10,30,5,15,25,35]
+target = 20
+
+Output
+
+15
+
+Explanation
+
+The inorder traversal is:
+
+5 → 10 → 15 → 20 → 25 → 30 → 35
+
+The predecessor of 20 is 15.
+
+Example 3
+
+Input
+
+root = [20,10,30,5,15,25,35]
+target = 5
+
+Output
+
+NULL
+
+Explanation
+
+Since 5 is the smallest node in the BST, it has no inorder predecessor.
+
+Constraints
+The number of nodes in the tree is in the range [1, 10⁴].
+-10⁵ <= Node.val <= 10⁵
+All node values are unique.
+The target value exists in the BST.

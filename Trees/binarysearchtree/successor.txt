@@ -1,0 +1,95 @@
+class solution{
+public :
+Node* next=nullptr;
+Node* ans=nullptr;
+    Node* successor(Node* root, int target) {
+        if(root==nullptr){
+            return nullptr;
+        }
+        if(root->right!=nullptr){
+            Node* x=successor(root->right,target);
+        }
+        if(root->data==target){
+            ans=next;
+        }
+        else{
+            next=root;
+        }
+        if(root->left!=nullptr){
+            Node* y=successor(root->left,target);
+        }
+        return ans;
+    }
+    
+};
+
+question:
+Inorder Successor in BST
+Problem Statement
+
+You are given the root of a Binary Search Tree (BST) and an integer target representing the value of a node present in the BST.
+
+Your task is to find the inorder successor of the given node.
+
+The inorder successor of a node is the node with the smallest value that is greater than the target node.
+
+If no successor exists, return NULL.
+
+Example 1
+
+Input
+
+root = [20,10,30,5,15,25,35]
+target = 15
+
+Output
+
+20
+
+Explanation
+
+The inorder traversal of the BST is:
+
+5 → 10 → 15 → 20 → 25 → 30 → 35
+
+The node immediately after 15 is 20.
+
+Example 2
+
+Input
+
+root = [20,10,30,5,15,25,35]
+target = 20
+
+Output
+
+25
+
+Explanation
+
+The inorder traversal is:
+
+5 → 10 → 15 → 20 → 25 → 30 → 35
+
+The successor of 20 is 25.
+
+Example 3
+
+Input
+
+root = [20,10,30,5,15,25,35]
+target = 35
+
+Output
+
+NULL
+
+Explanation
+
+Since 35 is the largest node in the BST, it has no inorder successor.
+
+Constraints
+The number of nodes in the tree is in the range [1, 10⁴].
+-10⁵ <= Node.val <= 10⁵
+All node values are unique.
+The target value exists in the BST.
