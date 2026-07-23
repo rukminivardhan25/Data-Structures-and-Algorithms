@@ -1,0 +1,8 @@
+Merge K Sorted Arrays
+Problem Statement
+
+You are given k sorted arrays arranged in the form of a matrix arr of size k × k. Each row in this matrix represents a sorted array.
+
+Your task is to merge all these arrays into a single sorted array.
+
+solution:
