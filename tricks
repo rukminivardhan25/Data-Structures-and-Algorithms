@@ -1,3 +1,6 @@
 trick-1:
 sometimes question does not explicitly mention to sort but we need to 
 sort the out put by looking at the exmaple out puts 
+trick-2:
+use prev variable if it is required when it is needed to consider previous values 
+while computing values for the current one 

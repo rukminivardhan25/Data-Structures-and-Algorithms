@@ -6,3 +6,28 @@ You are given k sorted arrays arranged in the form of a matrix arr of size k × 
 Your task is to merge all these arrays into a single sorted array.
 
 solution:
+#include <bits/stdc++.h>
+using namespace std;
+
+class solution {
+public:
+    vector<int> mergeKSortedArrays(vector<vector<int>>& arr, int k) {
+        vector<int> arr1;
+        priority_queue<pair<int,pair<int,int>>, vector<pair<int,pair<int,int>>>, greater<pair<int,pair<int,int>>>> pq;
+        for(int i=0;i<k;i++){
+            pq.push({arr[i][0],{i,0}});
+        }
+        while(!pq.empty()){
+            pair<int,pair<int,int>> p=pq.top();
+            pq.pop();
+            int z=p.first;
+            arr1.push_back(z);
+            int x=(p.second).second;
+            int y=(p.second).first;
+            if(x<k-1){
+                pq.push({arr[y][x+1],{y,x+1}});
+            }
+        }
+        return arr1;
+    }
+};
