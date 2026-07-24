@@ -1,0 +1,59 @@
+class MedianFinder {
+public:
+    priority_queue<int,vector<int>,greater<int>> min_heap;
+    priority_queue<int> max_heap;
+    MedianFinder() {
+    }
+    
+    void addNum(int num) {
+        int maxsize=max_heap.size();
+        int minsize=min_heap.size();
+        if(minsize==0){
+            min_heap.push(num);
+        }
+        else{
+            int p=min_heap.top();
+            if(num>=p){
+                min_heap.push(num);
+                minsize++;
+            }
+            else{
+                max_heap.push(num);
+                maxsize++;
+            }
+        }
+        if(minsize>maxsize+1){
+            max_heap.push(min_heap.top());
+            min_heap.pop();
+        }
+        else if(maxsize>minsize){
+            min_heap.push(max_heap.top());
+            max_heap.pop();
+        }
+        
+        
+    }
+    
+    double findMedian() {
+        int maxsize=max_heap.size();
+        int minsize=min_heap.size();
+        if(maxsize==minsize){
+            double x=max_heap.top();
+            double y=min_heap.top();
+            return (x+y)/2;
+        }
+        else{
+            return min_heap.top();
+        }
+    }
+};
+
+/**
+ * Your MedianFinder object will be instantiated and called as such:
+ * MedianFinder* obj = new MedianFinder();
+ * obj->addNum(num);
+ * double param_2 = obj->findMedian();
+ */
+
+ note:this is a leetcode problem 
+ 
